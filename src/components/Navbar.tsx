@@ -72,16 +72,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-label="Toggle Sound Effects"
           aria-pressed={soundEnabled}
           title={soundEnabled ? "Mute Sound FX" : "Enable Tactile Sound FX"}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#111111] border border-[#222222] hover:border-zinc-500 text-zinc-400 hover:text-white font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+          className="flex items-center min-h-[36px] gap-1.5 px-3 py-1.5 rounded-full bg-[#111111] border border-[#222222] hover:border-zinc-500 text-zinc-300 hover:text-white font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
         >
           {soundEnabled ? (
             <>
-              <Volume2 className="w-3 h-3 text-emerald-400 animate-pulse" />
+              <Volume2 className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
               <span className="text-emerald-400 font-bold">FX ON</span>
             </>
           ) : (
             <>
-              <VolumeX className="w-3 h-3 text-zinc-400" />
+              <VolumeX className="w-3.5 h-3.5 text-zinc-400" />
               <span>FX OFF</span>
             </>
           )}

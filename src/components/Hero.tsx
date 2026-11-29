@@ -165,30 +165,35 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Hero Portrait Banner with Clip-Path Scrub & Inner Parallax */}
-        <div
-          ref={frameRef}
-          className="relative w-full h-[520px] sm:h-[620px] md:h-[720px] lg:h-[780px] rounded-2xl md:rounded-3xl overflow-hidden border border-[#1F1F1F] shadow-2xl group bg-[#0D0D0D] will-change-transform"
-          style={{ clipPath: "inset(0% 0% 0% 0% round 24px)" }}
-        >
-          <Image
-            ref={imgRef}
-            src="/portrait.jpg"
-            alt="Diwakar Reddy Portrait"
-            fill
-            priority
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover transition-filter duration-700 will-change-transform"
-            style={{ objectPosition: "55% 4%" }}
-          />
-          {/* Bottom subtle shadow gradient for text badge legibility */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+        <div className="relative w-full">
+          {/* Subtle Ambient Radial Back-Glow */}
+          <div className="absolute -inset-4 sm:-inset-8 bg-gradient-to-b from-amber-500/[0.06] via-white/[0.02] to-transparent rounded-[36px] blur-3xl pointer-events-none -z-10" />
 
-          {/* Identification Pill Badge */}
-          <div className="absolute bottom-6 left-6 px-4 py-2 rounded-full bg-black/85 backdrop-blur-md border border-[#262626] flex items-center gap-2.5 font-mono text-xs text-neutral-200 shadow-xl z-10">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
-            <span className="font-mono text-xs uppercase tracking-wider font-semibold">
-              Full-stack &amp; AI developer · Bengaluru · Open to internships
-            </span>
+          <div
+            ref={frameRef}
+            className="relative w-full h-[520px] sm:h-[620px] md:h-[720px] lg:h-[780px] rounded-2xl md:rounded-3xl overflow-hidden border border-[#1F1F1F] shadow-2xl group bg-[#0D0D0D] will-change-transform"
+            style={{ clipPath: "inset(0% 0% 0% 0% round 24px)" }}
+          >
+            <Image
+              ref={imgRef}
+              src="/portrait.jpg"
+              alt="Diwakar Reddy Portrait"
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover transition-filter duration-700 will-change-transform"
+              style={{ objectPosition: "55% 4%" }}
+            />
+            {/* Bottom subtle shadow gradient for text badge legibility */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+
+            {/* Identification Pill Badge */}
+            <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 max-w-[calc(100%-2rem)] sm:max-w-none px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/85 backdrop-blur-md border border-[#262626] flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-neutral-200 shadow-xl z-10">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_#10b981]" />
+              <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider font-semibold truncate sm:whitespace-normal">
+                Full-stack &amp; AI developer · Bengaluru · Open to internships
+              </span>
+            </div>
           </div>
         </div>
       </div>

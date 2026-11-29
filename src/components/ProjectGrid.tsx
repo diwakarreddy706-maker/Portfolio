@@ -291,7 +291,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
                       <button
                         onClick={(e) => handleOpen3DRoom(project.id, e)}
                         aria-label={`Enter 3D Room for ${project.title}`}
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] uppercase font-bold tracking-wider transition-all duration-200 cursor-pointer shadow-lg border hover:scale-105 active:scale-95 ${meta.accentBg} ${meta.accentText} hover:text-black ${meta.accentBorder} ${meta.accentGlow}`}
+                        className={`inline-flex items-center justify-center min-h-[44px] gap-2 px-4 py-2 rounded-full font-mono text-[11px] uppercase font-bold tracking-wider transition-all duration-200 cursor-pointer shadow-lg border hover:scale-105 active:scale-95 ${meta.accentBg} ${meta.accentText} hover:text-black ${meta.accentBorder} ${meta.accentGlow}`}
                       >
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>ENTER 3D ROOM</span>
@@ -304,7 +304,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
                           handleCardClick(project);
                         }}
                         aria-label={`View details for ${project.title}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white font-mono text-[11px] uppercase font-semibold tracking-wider transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center min-h-[44px] gap-2 px-4 py-2 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white font-mono text-[11px] uppercase font-semibold tracking-wider transition-colors cursor-pointer"
                       >
                         <span>DETAILS</span>
                       </button>
@@ -312,14 +312,14 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 
                     {/* Small text-link row for Code / Demo / Video (rendered only when that link exists) */}
                     {(project.repoUrl || project.demoUrl || project.videoUrl) && (
-                      <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400 pt-0.5">
+                      <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400 pt-1">
                         {project.repoUrl && (
                           <a
                             href={project.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 text-zinc-400 hover:text-emerald-400 transition-colors"
+                            className="inline-flex items-center gap-1.5 py-1 text-zinc-400 hover:text-emerald-400 transition-colors"
                           >
                             <Code className="w-3 h-3 text-emerald-400/80" />
                             <span>Code ↗</span>
