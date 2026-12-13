@@ -194,7 +194,7 @@ export const VoiceParallaxSection: React.FC = () => {
           className="relative z-20 max-w-4xl mx-auto text-center"
         >
           <span className="font-mono text-xs uppercase italic tracking-widest text-zinc-400 mb-6 block">
-            05 // STATEMENT Â· SINCE {personalInfo.sinceYear}
+            05 // STATEMENT · SINCE {personalInfo.sinceYear}
           </span>
 
           <blockquote className="font-display font-black text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] tracking-tight uppercase leading-[1.08] text-white my-6">
@@ -226,7 +226,7 @@ export const VoiceParallaxSection: React.FC = () => {
               />
             </svg>
             <span className="font-mono text-xs text-zinc-400 uppercase italic tracking-widest">
-              {personalInfo.fullName.toUpperCase()}Â©
+              {personalInfo.fullName.toUpperCase()}©
             </span>
           </div>
         </div>
