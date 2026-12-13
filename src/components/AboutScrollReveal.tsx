@@ -96,12 +96,12 @@ export const AboutScrollReveal: React.FC = () => {
 
             {/* Bold paragraph (3 lines) */}
             <p className="font-display font-bold text-base sm:text-lg md:text-xl text-zinc-200 uppercase tracking-tight leading-relaxed mb-6 max-w-2xl mx-auto">
-              I BUILD RESPONSIVE INTERFACES AND WORKING APPLICATIONS, FROM A LOCAL-FIRST AI ASSISTANT TO A REAL BUSINESS EXPENSE SYSTEM.
+              WITH SKILLS IN HTML, CSS, AND JAVASCRIPT, AND BASIC KNOWLEDGE OF JAVA, PYTHON, AND DJANGO.
             </p>
 
             {/* Grey body paragraph (about 4 lines) */}
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-10 max-w-2xl mx-auto">
-              I&apos;m a B.E. student at Rajarajeswari College of Engineering, learning by building. My work covers Python, Django, JavaScript and React, with a focus on practical problem-solving. I&apos;m looking to apply these skills on real-world software projects while I keep improving.
+              I&apos;m a Computer Science and Design student at Rajarajeswari College of Engineering, working on academic and personal projects with a focus on responsive interfaces and practical problem-solving. Seeking a software developer role to apply these skills and keep learning.
             </p>
 
             {/* Button: white pill "DOWNLOAD RESUME" (hover: white fill inverts to outline, 0.3s ease, no movement) */}

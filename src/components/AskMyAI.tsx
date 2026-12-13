@@ -27,9 +27,9 @@ interface AskMyAIProps {
 
 const STARTER_CHIPS = [
   "What projects has Diwakar built?",
-  "What is ADENVER AI?",
-  "What are his strongest skills?",
-  "Is he open to internships?",
+  "Tell me about MyFinance app",
+  "What are his technical skills?",
+  "Is he seeking a developer role?",
   "Tell me about his publication",
 ];
 

@@ -6,39 +6,22 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   Play,
   Pause,
-  RotateCcw,
   ShieldAlert,
-  ChevronLeft,
-  ChevronRight,
-  Bot,
   Activity,
-  TrendingUp,
   CheckCircle2,
-  XCircle,
   Filter,
   Info,
   ChevronUp,
   ChevronDown,
-  Sparkles,
-  MousePointerClick,
-  Layers,
   Crosshair,
-  Volume2,
-  VolumeX,
-  Mic,
-  Sliders,
-  Cpu,
-  Radio,
-  Zap,
-  Globe,
+  Wallet,
+  Smartphone,
   Database,
-  ShieldCheck,
-  Terminal,
 } from "lucide-react";
 import { soundManager } from "../AudioClick";
 
 export interface ThreeRoomCanvasProps {
-  activeProjectId: "adenver-ai" | "icu-monitoring" | "ets-expense";
+  activeProjectId: "my-finance" | "icu-monitoring" | "ets-expense";
   onClose?: () => void;
 }
 
@@ -65,52 +48,52 @@ interface InteractableObjectMeta {
 }
 
 // ==========================================
-// 1. ADENVER AI — PERSONAL AI WORKSTATION
+// 1. MYFINANCE — SECURE PERSONAL FINANCE STUDIO
 // ==========================================
-const ADENVER_WAYPOINTS: CameraWaypoint[] = [
+const FINANCE_WAYPOINTS: CameraWaypoint[] = [
   {
     num: "01",
-    stageTitle: "1. WORKSTATION // 3D HOLOGRAPHIC STUDIO",
-    badge: "HOLOGRAPHIC STUDIO",
-    subtitle: "Local-First Desktop AI Development Suite",
+    stageTitle: "1. STUDIO // MYFINANCE (IN ACTIVE DEVELOPMENT)",
+    badge: "12 PHASES · 4 RELEASES",
+    subtitle: "Django 5.2 LTS · PostgreSQL 18 · Expo SDK 58",
     description:
-      "A developer's personal AI workspace: beveled walnut standing desk, curved ultrawide monitor, broadcast boom mic, studio headphones, and a sci-fi 3D Holographic Projector Dome displaying Adenver AI's complete architecture in real time.",
+      "A secure cross-platform personal finance app (INR) with a double-entry, append-only ledger. Built in 12 phases across 4 releases with a written spec and review for every step. Private repo (case study on request).",
     camPos: [0, 2.7, 4.2],
-    lookAt: [0, 1.28, 0],
+    lookAt: [0, 1.25, 0],
     fov: 46,
   },
   {
     num: "02",
-    stageTitle: "2. HOLOGRAPHIC DOME & NEURAL ORRERY",
-    badge: "3D PROJECTION",
-    subtitle: "Planetary Architecture · Live Data Flow",
+    stageTitle: "2. LEDGER & 18 INVARIANTS // BACKEND CONSOLE",
+    badge: "~1,000 PYTEST TESTS",
+    subtitle: "Exact Decimals · Append-Only · DB Triggers",
     description:
-      "Close inspection of the 3D Holographic Projector Dome: central autonomous neural sun, orbiting local dispatch and SQLite memory nodes, trajectory rings, and floating holographic telemetry cards.",
-    camPos: [0, 1.62, 1.65],
-    lookAt: [0, 1.3, 0.15],
-    fov: 42,
+      "Money is stored as exact decimals (never float); posted records are never edited or deleted, only reversed or corrected; PostgreSQL 18 triggers enforce rules. A read-only command verifies 18 ledger invariants.",
+    camPos: [0, 1.58, 1.65],
+    lookAt: [0, 1.48, -0.2],
+    fov: 40,
   },
   {
     num: "03",
-    stageTitle: "3. SQLITE MEMORY VAULT & PERIPHERALS",
-    badge: "PERSISTENT STORAGE",
-    subtitle: "Tasks · Notes · Embeddings",
+    stageTitle: "3. OFFLINE-FIRST MOBILE // EXPO SDK 58",
+    badge: "~270 MOBILE TESTS",
+    subtitle: "TS (strict) · expo-sqlite · TanStack Query",
     description:
-      "A 3-bay desktop memory enclosure storing structured SQLite databases with live status LEDs, alongside an articulated studio condenser microphone with shockmount and mechanical keyboard.",
-    camPos: [0.75, 1.35, 1.15],
-    lookAt: [0.65, 1.15, 0.05],
+      "Works without internet via expo-sqlite and syncs safely with idempotent requests and conflict handling across accounts, transactions, categories, budgets, savings goals, loans, receivables, and reports.",
+    camPos: [-0.85, 1.48, 1.35],
+    lookAt: [-0.72, 1.18, 0.16],
     fov: 38,
   },
   {
     num: "04",
-    stageTitle: "4. ARCHITECTURAL OVERVIEW // HIGH VANTAGE",
-    badge: "WORKSPACE AUDIT",
-    subtitle: "Contained Personal Assistant Environment",
+    stageTitle: "4. IMPORT QUEUE & SECURITY VAULT // POSTGRESQL 18",
+    badge: "IMPORT IN PROGRESS",
+    subtitle: "Review Queue · Strict Security · Next: Gemini AI",
     description:
-      "High vantage point over the complete developer study showing the ergonomic office chair, walnut standing desk, acoustic hex wall tiles, holographic dome light field, and balanced studio lighting.",
-    camPos: [-2.5, 3.4, 3.2],
-    lookAt: [0.15, 1.18, 0],
-    fov: 48,
+      "Bank statement import (in progress): upload, review queue, nothing posts without approval, duplicate detection, and reconciliation. Strict security (no secrets in code, tokens only in secure storage). Planned next: AI assistant (Gemini) and production deployment.",
+    camPos: [0.85, 1.4, 1.25],
+    lookAt: [0.82, 1.14, 0.05],
+    fov: 38,
   },
 ];
 
@@ -233,81 +216,6 @@ const ETS_LEDGER: EtsRecord[] = [
   { id: "6", type: "expense", desc: "Field Labor & Lubricant Disbursements", amount: "-₹28,000", numAmount: 28000, date: "OCT 17" },
 ];
 
-// Adenver AI Holographic Explanation Chapters (Matching Hologram Nodes)
-interface AdenverChapter {
-  id: number;
-  nodeKey: string;
-  title: string;
-  subtitle: string;
-  speechText: string;
-  bullets: string[];
-  specs: string;
-  color: string;
-}
-
-const ADENVER_CHAPTERS: AdenverChapter[] = [
-  {
-    id: 1,
-    nodeKey: "core",
-    title: "ADENVER AUTONOMOUS NEURAL CORE",
-    subtitle: "Central Processing Brain · Zero-Telemetry",
-    speechText:
-      "Online. Greetings. I am Adenver AI. At the center of this holographic dome is my autonomous neural core. All cognitive tasks, code parsing, and analysis occur directly on your local workstation without external cloud dependencies.",
-    bullets: [
-      "100% Offline execution: zero code or private data leaves your hardware.",
-      "Embedded execution harness for autonomous multi-step reasoning.",
-      "Zero telemetry tracking: completely sovereign developer copilot.",
-    ],
-    specs: "Central Core · Neural Processor · 100% Local",
-    color: "#00f0ff",
-  },
-  {
-    id: 2,
-    nodeKey: "dispatch",
-    title: "MULTI-MODEL ORBITAL MATRIX",
-    subtitle: "Ollama · LM Studio · Groq · Gemini",
-    speechText:
-      "Orbiting the central core is the model dispatch engine. For daily private coding, I query Ollama running Llama 3.2 locally. When ultra-high reasoning or multimodal perception is demanded, I seamlessly route to Groq or Gemini with your permission.",
-    bullets: [
-      "Primary Local: Ollama daemon streaming Llama-3.2 at 28 tok/s.",
-      "Secondary Local: LM Studio Q4 quantization in host RAM.",
-      "Burst Cloud: Groq Llama-3.3-70B and Gemini 1.5 Flash API.",
-    ],
-    specs: "Orbit Alpha · Model Routing Matrix · 0ms Egress",
-    color: "#38bdf8",
-  },
-  {
-    id: 3,
-    nodeKey: "memory",
-    title: "SQLITE ENCRYPTED MEMORY VAULT",
-    subtitle: "Persistent Embeddings & Task Indexing",
-    speechText:
-      "On the second orbital trajectory is my persistent memory vault. Powered by an encrypted 3-bay SQLite database with vector indexing, I maintain your preferences, project structures, and task history across restarts.",
-    bullets: [
-      "Tasks.db: Structured relational issue tracking and sprint state.",
-      "Notes.db: Vector-indexed local embeddings for semantic recall.",
-      "Context.db: User preferences, local shell environment, and keys.",
-    ],
-    specs: "Orbit Beta · SQLite FTS5 · Vector Retrieval",
-    color: "#10b981",
-  },
-  {
-    id: 4,
-    nodeKey: "gateway",
-    title: "ADENVER HUMAN-IN-THE-LOOP GATEWAY",
-    subtitle: "Sandboxed Execution & Containment Shield",
-    speechText:
-      "Guarding the outer perimeter is the human-in-the-loop security gateway. Any high-risk file modification, shell command, or financial dispatch requires your explicit authorization before execution.",
-    bullets: [
-      "Cryptographically audited execution log with action hashes.",
-      "Strict Allow/Deny controls preventing accidental system damage.",
-      "Isolated execution containment with zero silent writes.",
-    ],
-    specs: "Orbit Gamma · Security Boundary · Permission Shield",
-    color: "#f59e0b",
-  },
-];
-
 export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
   activeProjectId,
   onClose,
@@ -323,22 +231,13 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
   const isFlyingRef = useRef<boolean>(true);
   const isUserInteractingRef = useRef<boolean>(false);
 
-  // ==============================================================
-  // 3D HOLOGRAPHIC PROJECTION & VOICE STATE
-  // ==============================================================
-  const [isDenverAwake, setIsDenverAwake] = useState<boolean>(false);
-  const [isListening, setIsListening] = useState<boolean>(false);
-  const [denverChapterIdx, setDenverChapterIdx] = useState<number>(0);
-  const [isSpeechMuted, setIsSpeechMuted] = useState<boolean>(false);
-  const isDenverAwakeRef = useRef<boolean>(false);
+  // Room 1 (MyFinance) Interactive State
+  const [financeModule, setFinanceModule] = useState<"ledger" | "features" | "import" | "quality">("ledger");
+  const financeModuleRef = useRef<"ledger" | "features" | "import" | "quality">("ledger");
 
   useEffect(() => {
-    isDenverAwakeRef.current = isDenverAwake;
-  }, [isDenverAwake]);
-
-  // Room 1 (Adenver AI) Interactive State
-  const [selectedProvider, setSelectedProvider] = useState<"ollama" | "lmstudio" | "groq" | "gemini">("ollama");
-  const [actionGateState, setActionGateState] = useState<"pending" | "approved" | "blocked">("pending");
+    financeModuleRef.current = financeModule;
+  }, [financeModule]);
 
   // Room 2 (Smart ICU) Interactive State
   const [isCriticalAlert, setIsCriticalAlert] = useState<boolean>(false);
@@ -352,7 +251,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
   const targetFov = useRef<number>(45);
 
   const waypoints = useMemo(() => {
-    if (activeProjectId === "adenver-ai") return ADENVER_WAYPOINTS;
+    if (activeProjectId === "my-finance") return FINANCE_WAYPOINTS;
     if (activeProjectId === "icu-monitoring") return ICU_WAYPOINTS;
     return ETS_WAYPOINTS;
   }, [activeProjectId]);
@@ -373,145 +272,12 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
   useEffect(() => {
     setCurrentStepIdx(0);
     setIsCriticalAlert(false);
-    setActionGateState("pending");
+    setFinanceModule("ledger");
     setEtsFilter("all");
     setInspectedObject(null);
-    setIsDenverAwake(false);
-    setDenverChapterIdx(0);
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
     isFlyingRef.current = true;
     setIsInfoOpen(false);
   }, [activeProjectId]);
-
-  // ==============================================================
-  // SPEECH SYNTHESIS & VOICE WAKE WORD
-  // ==============================================================
-  const speakDenverText = useCallback(
-    (text: string) => {
-      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      if (isSpeechMuted) return;
-
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 1.02;
-      utterance.pitch = 1.05;
-
-      const voices = window.speechSynthesis.getVoices();
-      const preferred = voices.find(
-        (v) =>
-          v.lang.startsWith("en") &&
-          (v.name.includes("Google") ||
-            v.name.includes("Natural") ||
-            v.name.includes("Samantha") ||
-            v.name.includes("Daniel") ||
-            v.name.includes("Alex"))
-      );
-      if (preferred) utterance.voice = preferred;
-
-      window.speechSynthesis.speak(utterance);
-    },
-    [isSpeechMuted]
-  );
-
-  const activateDenver = useCallback((chapterIdx: number = 0) => {
-    soundManager.playDenverWake();
-    setIsDenverAwake(true);
-    setIsPlaying(false);
-    setDenverChapterIdx(chapterIdx);
-
-    // Smooth camera push toward the Holographic Projection Dome
-    targetCamPos.current.set(0, 1.65, 1.6);
-    targetLookAt.current.set(0, 1.32, 0.15);
-    targetFov.current = 42;
-    isFlyingRef.current = true;
-
-    speakDenverText(ADENVER_CHAPTERS[chapterIdx].speechText);
-  }, [speakDenverText]);
-
-  const handleNextDenverChapter = useCallback(() => {
-    soundManager.playClick();
-    const nextIdx = (denverChapterIdx + 1) % ADENVER_CHAPTERS.length;
-    setDenverChapterIdx(nextIdx);
-    speakDenverText(ADENVER_CHAPTERS[nextIdx].speechText);
-  }, [denverChapterIdx, speakDenverText]);
-
-  const handlePrevDenverChapter = useCallback(() => {
-    soundManager.playClick();
-    const prevIdx = (denverChapterIdx - 1 + ADENVER_CHAPTERS.length) % ADENVER_CHAPTERS.length;
-    setDenverChapterIdx(prevIdx);
-    speakDenverText(ADENVER_CHAPTERS[prevIdx].speechText);
-  }, [denverChapterIdx, speakDenverText]);
-
-  const dismissDenver = useCallback(() => {
-    soundManager.playSnap();
-    setIsDenverAwake(false);
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    const wp = waypoints[0];
-    targetCamPos.current.set(...wp.camPos);
-    targetLookAt.current.set(...wp.lookAt);
-    targetFov.current = wp.fov || 45;
-    isFlyingRef.current = true;
-  }, [waypoints]);
-
-  const startVoiceListener = useCallback(() => {
-    interface SpeechRecognitionLike {
-      continuous: boolean;
-      interimResults: boolean;
-      lang: string;
-      onstart: (() => void) | null;
-      onresult: ((event: { results: Array<{ 0: { transcript: string } }> }) => void) | null;
-      onerror: (() => void) | null;
-      onend: (() => void) | null;
-      start: () => void;
-      stop: () => void;
-    }
-    interface WindowWithSpeech extends Window {
-      SpeechRecognition?: new () => SpeechRecognitionLike;
-      webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-    }
-    const win = window as unknown as WindowWithSpeech;
-    const SpeechRecognition = win.SpeechRecognition || win.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      activateDenver(0);
-      return;
-    }
-
-    try {
-      const recognition = new SpeechRecognition();
-      recognition.continuous = false;
-      recognition.interimResults = false;
-      recognition.lang = "en-US";
-
-      recognition.onstart = () => {
-        setIsListening(true);
-        soundManager.playClick();
-      };
-
-      recognition.onresult = () => {
-        setIsListening(false);
-        activateDenver(0);
-      };
-
-      recognition.onerror = () => {
-        setIsListening(false);
-        activateDenver(0);
-      };
-
-      recognition.onend = () => {
-        setIsListening(false);
-      };
-
-      recognition.start();
-    } catch {
-      setIsListening(false);
-      activateDenver(0);
-    }
-  }, [activateDenver]);
 
   // ==============================================================
   // EXACT RECONCILED ETS FINANCIAL CALCULATIONS
@@ -591,7 +357,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
     // 1. Scene, Camera, Renderer
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(
-      activeProjectId === "adenver-ai"
+      activeProjectId === "my-finance"
         ? 0x05070d
         : activeProjectId === "icu-monitoring"
         ? 0x0c141a
@@ -661,7 +427,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
     scene.add(mainSpot);
 
     const fillSpot = new THREE.PointLight(
-      activeProjectId === "adenver-ai"
+      activeProjectId === "my-finance"
         ? 0x00f0ff
         : activeProjectId === "icu-monitoring"
         ? isCriticalAlert
@@ -675,7 +441,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
     scene.add(fillSpot);
 
     const rimLight = new THREE.DirectionalLight(
-      activeProjectId === "adenver-ai"
+      activeProjectId === "my-finance"
         ? 0x38bdf8
         : activeProjectId === "icu-monitoring"
         ? isCriticalAlert
@@ -699,7 +465,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
     particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
     const particleMat = new THREE.PointsMaterial({
       color:
-        activeProjectId === "adenver-ai"
+        activeProjectId === "my-finance"
           ? 0x00f0ff
           : activeProjectId === "icu-monitoring"
           ? isCriticalAlert
@@ -718,6 +484,9 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
     let monitorCanvas: HTMLCanvasElement | null = null;
     let monitorCtx: CanvasRenderingContext2D | null = null;
     let dynamicTexture: THREE.CanvasTexture | null = null;
+    let phoneCanvas: HTMLCanvasElement | null = null;
+    let phoneCtx: CanvasRenderingContext2D | null = null;
+    let phoneTexture: THREE.CanvasTexture | null = null;
     let ecgTime = 0;
 
     // Raycast Registry
@@ -731,50 +500,34 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
       interactables.push({ mesh, meta });
     };
 
-    // ==============================================================
-    // REFERENCES FOR 3D HOLOGRAPHIC DOME & ORRERY ANIMATIONS
-    // ==============================================================
-    let holoBaseGroupRef: THREE.Group | null = null;
-    let holoDialOuterRing: THREE.Mesh | null = null;
-    let holoNebulaParticles: THREE.Points | null = null;
-    let holoDomeMesh: THREE.Mesh | null = null;
-    let holoCoreSun: THREE.Mesh | null = null;
-    let holoCorePointLight: THREE.PointLight | null = null;
-
-    // 4 Planetary Nodes
-    let node1DispatchPivot: THREE.Group | null = null;
-    let node2MemoryPivot: THREE.Group | null = null;
-    let node3GatewayPivot: THREE.Group | null = null;
-    let node4DaemonPivot: THREE.Group | null = null;
-
-    let node1CardMesh: THREE.Mesh | null = null;
-    let node2CardMesh: THREE.Mesh | null = null;
-    let node3CardMesh: THREE.Mesh | null = null;
+    // Room 1 Animation Refs
+    let financeCoreCube: THREE.Mesh | null = null;
+    let financeOrbitRing: THREE.Mesh | null = null;
 
     // ==============================================================
-    // ROOM 1: ADENVER AI — PERSONAL AI WORKSTATION WITH 3D HOLOGRAPHIC DOME
+    // ROOM 1: MY FINANCE — FULL-STACK DJANGO + REACT NATIVE STUDIO
     // ==============================================================
-    if (activeProjectId === "adenver-ai") {
+    if (activeProjectId === "my-finance") {
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(10.5, 10.5),
         new THREE.MeshStandardMaterial({
-          color: 0x141210,
-          roughness: 0.75,
-          metalness: 0.12,
+          color: 0x101318,
+          roughness: 0.72,
+          metalness: 0.14,
         })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
       scene.add(floor);
 
-      const floorGrid = new THREE.GridHelper(10.5, 21, 0x00f0ff, 0x1f242e);
+      const floorGrid = new THREE.GridHelper(10.5, 21, 0x00f0ff, 0x1c2533);
       floorGrid.position.y = 0.001;
       scene.add(floorGrid);
 
-      // Back Wall with Acoustic Hex Tiles
+      // Back Wall with Geometric Panels
       const backWall = new THREE.Mesh(
         new THREE.PlaneGeometry(10.5, 5.2),
-        new THREE.MeshStandardMaterial({ color: 0x0d1117, roughness: 0.92 })
+        new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.9 })
       );
       backWall.position.set(0, 2.6, -4.2);
       backWall.receiveShadow = true;
@@ -784,7 +537,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
         for (let y = 1.9; y <= 3.7; y += 0.75) {
           const hex = new THREE.Mesh(
             new THREE.CylinderGeometry(0.36, 0.36, 0.045, 6),
-            new THREE.MeshStandardMaterial({ color: 0x18202c, roughness: 0.72 })
+            new THREE.MeshStandardMaterial({ color: 0x15202e, roughness: 0.72 })
           );
           hex.rotation.x = Math.PI / 2;
           hex.position.set(x, y, -4.17);
@@ -792,13 +545,12 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
         }
       }
 
-      // Developer Desk Group
+      // Developer Desk
       const deskGroup = new THREE.Group();
-
       const tabletop = new THREE.Mesh(
         new THREE.BoxGeometry(2.35, 0.055, 1.1),
         new THREE.MeshStandardMaterial({
-          color: 0x2e1e12,
+          color: 0x2a1d14,
           roughness: 0.6,
           metalness: 0.08,
         })
@@ -822,7 +574,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
         deskGroup.add(foot);
       });
 
-      // 34" Curved Ultrawide Display on Articulated Arm
+      // Ultrawide Backend Console Display
       monitorCanvas = document.createElement("canvas");
       monitorCanvas.width = 800;
       monitorCanvas.height = 380;
@@ -850,352 +602,142 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
       screenDisplay.position.set(0, 1.54, -0.236);
       monitorGroup.add(screenDisplay);
 
-      const rearGlow = new THREE.PointLight(0x00f0ff, 1.6, 2.6);
+      const rearGlow = new THREE.PointLight(0x00f0ff, 1.4, 2.5);
       rearGlow.position.set(0, 1.54, -0.44);
       monitorGroup.add(rearGlow);
 
       deskGroup.add(monitorGroup);
       registerInteractable(screenBezel, {
-        id: "adenver-monitor",
-        name: "CURVED ULTRAWIDE // AI MATRIX DISPATCH",
-        category: "MULTI-MODEL ROUTER",
-        specs: "34\" Curved 144Hz · Ollama/LMStudio/Groq/Gemini · Zero Telemetry",
-        role: "Live matrix routing user prompts between private local daemons and cloud APIs. Click to switch active route.",
+        id: "finance-monitor",
+        name: "BACKEND CONSOLE // DJANGO 5.2 + 18 INVARIANTS",
+        category: "IN ACTIVE DEVELOPMENT",
+        specs: "Django 5.2 LTS · DRF · PostgreSQL 18 · Python 3.13 · pytest (~1,000 tests)",
+        role: "Double-entry append-only INR ledger with exact decimals, database triggers, and a read-only command checking 18 invariants. Click to cycle module panels.",
         stationIdx: 1,
-        actionLabel: "SWITCH PROVIDER ROUTE",
+        actionLabel: "CYCLE MODULE PANEL",
       });
 
-      // ==============================================================
-      // 3D SCI-FI HOLOGRAPHIC PROJECTOR TABLE & DOME (MATCHING REFERENCE)
-      // ==============================================================
-      const holoSystemGroup = new THREE.Group();
-      holoSystemGroup.position.set(0, 0.99, 0.12);
-
-      // 1. Cyber Projector Circular Base Platform
-      const basePlatform = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.55, 0.58, 0.024, 48),
-        new THREE.MeshStandardMaterial({ color: 0x090d14, metalness: 0.92, roughness: 0.2 })
+      // Center Floating Double-Entry Ledger Prism
+      const coreGroup = new THREE.Group();
+      coreGroup.position.set(0, 1.15, 0.08);
+      const prism = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.075, 0),
+        new THREE.MeshStandardMaterial({
+          color: 0x0ea5e9,
+          emissive: 0x00f0ff,
+          emissiveIntensity: 1.6,
+          metalness: 0.7,
+          roughness: 0.2,
+        })
       );
-      basePlatform.position.y = 0.012;
-      basePlatform.receiveShadow = true;
-      holoSystemGroup.add(basePlatform);
-
-      // Outer Dial Ring with Laser Ticks
-      const dialRing = new THREE.Mesh(
-        new THREE.RingGeometry(0.51, 0.54, 48),
-        new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide })
-      );
-      dialRing.rotation.x = -Math.PI / 2;
-      dialRing.position.y = 0.025;
-      holoSystemGroup.add(dialRing);
-      holoDialOuterRing = dialRing;
-
-      // Inner Concentric Radar Tracks
-      [0.44, 0.36, 0.26, 0.14].forEach((r, idx) => {
-        const track = new THREE.Mesh(
-          new THREE.RingGeometry(r, r + 0.005, 36),
-          new THREE.MeshBasicMaterial({
-            color: idx % 2 === 0 ? 0x00f0ff : 0x38bdf8,
-            transparent: true,
-            opacity: 0.45,
-            side: THREE.DoubleSide,
-          })
-        );
-        track.rotation.x = -Math.PI / 2;
-        track.position.y = 0.025;
-        holoSystemGroup.add(track);
-      });
-
-      // Perimeter Vertical Glowing Light Equalizer Bars (Reference image rim bars)
-      const barCount = 36;
-      const barGeo = new THREE.BoxGeometry(0.008, 0.038, 0.008);
-      const barMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75 });
-      for (let b = 0; b < barCount; b++) {
-        const theta = (b * Math.PI * 2) / barCount;
-        const bar = new THREE.Mesh(barGeo, barMat);
-        bar.position.set(Math.cos(theta) * 0.545, 0.038, Math.sin(theta) * 0.545);
-        holoSystemGroup.add(bar);
-      }
-
-      // Swirling Cosmic Nebula / Galaxy Core (Particle System in Center)
-      const nebulaCount = 200;
-      const nebulaGeo = new THREE.BufferGeometry();
-      const nebulaPos = new Float32Array(nebulaCount * 3);
-      for (let n = 0; n < nebulaCount * 3; n += 3) {
-        const radius = Math.pow(Math.random(), 1.5) * 0.32;
-        const angle = Math.random() * Math.PI * 2;
-        nebulaPos[n] = Math.cos(angle) * radius;
-        nebulaPos[n + 1] = 0.028 + Math.random() * 0.015;
-        nebulaPos[n + 2] = Math.sin(angle) * radius;
-      }
-      nebulaGeo.setAttribute("position", new THREE.BufferAttribute(nebulaPos, 3));
-      const nebulaMat = new THREE.PointsMaterial({
-        color: 0x38bdf8,
-        size: 0.02,
-        transparent: true,
-        opacity: 0.8,
-        blending: THREE.AdditiveBlending,
-      });
-      const nebulaParticles = new THREE.Points(nebulaGeo, nebulaMat);
-      holoSystemGroup.add(nebulaParticles);
-      holoNebulaParticles = nebulaParticles;
-
-      // 2. Translucent Holographic Grid Dome (Hemisphere from reference image)
-      const domeGeo = new THREE.SphereGeometry(0.53, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
-      const domeMat = new THREE.MeshBasicMaterial({
-        color: 0x00f0ff,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.24,
-        blending: THREE.AdditiveBlending,
-      });
-      const domeMesh = new THREE.Mesh(domeGeo, domeMat);
-      domeMesh.position.y = 0.025;
-      holoSystemGroup.add(domeMesh);
-      holoDomeMesh = domeMesh;
-
-      // Inner Luminous Volumetric Shell
-      const domeGlowMat = new THREE.MeshStandardMaterial({
-        color: 0x0284c7,
-        transparent: true,
-        opacity: 0.08,
-        side: THREE.DoubleSide,
-        roughness: 0.2,
-      });
-      const domeGlow = new THREE.Mesh(domeGeo, domeGlowMat);
-      domeGlow.position.y = 0.025;
-      holoSystemGroup.add(domeGlow);
-
-      // 3. Central Autonomous Neural Core (The Glowing Sun/Brain)
-      const coreSunGroup = new THREE.Group();
-      coreSunGroup.position.set(0, 0.26, 0);
-
-      const coreSunGeo = new THREE.SphereGeometry(0.065, 24, 24);
-      const coreSunMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        emissive: 0x00f0ff,
-        emissiveIntensity: 3.5,
-        roughness: 0.1,
-      });
-      const coreSunMesh = new THREE.Mesh(coreSunGeo, coreSunMat);
-      coreSunGroup.add(coreSunMesh);
-      holoCoreSun = coreSunMesh;
-
-      // Shimmering Solar Corona Rings
-      const coronaRing = new THREE.Mesh(
-        new THREE.RingGeometry(0.075, 0.09, 32),
-        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })
-      );
-      coronaRing.rotation.x = Math.PI / 2;
-      coreSunGroup.add(coronaRing);
-
-      const pLight = new THREE.PointLight(0x00f0ff, 3.2, 4.8);
-      coreSunGroup.add(pLight);
-      holoCorePointLight = pLight;
-
-      holoSystemGroup.add(coreSunGroup);
-
-      registerInteractable(coreSunMesh, {
-        id: "denver-holo-core",
-        name: "3D HOLOGRAPHIC // DENVER NEURAL CORE",
-        category: "AUTONOMOUS BRAIN",
-        specs: "Central Hologram Engine · Local Ollama/Llama-3.2 · Zero Telemetry",
-        role: "The central autonomous brain in the 3D hologram. Click to start the step-by-step 3D holographic project tour.",
+      coreGroup.add(prism);
+      financeCoreCube = prism;
+      registerInteractable(prism, {
+        id: "finance-core",
+        name: "DOUBLE-ENTRY APPEND-ONLY PRISM",
+        category: "LEDGER INTEGRITY",
+        specs: "Exact Decimals · Reverse/Correct Only · 12 Phases / 4 Releases",
+        role: "Represents immutable double-entry postings: money uses exact decimals (never float), enforced by PostgreSQL triggers.",
         stationIdx: 0,
-        actionLabel: "START 3D HOLOGRAM TOUR",
-        chapterIdx: 0,
+        actionLabel: "OVERVIEW STUDIO",
       });
 
-      // 4. Four 3D Planetary Orbiting Architecture Nodes (Matching Orrery Planets)
-
-      // NODE 1: Local Model Dispatch Engine (Ollama / Llama-3.2)
-      const pivot1 = new THREE.Group();
-      pivot1.position.y = 0.25;
-
-      const track1 = new THREE.Mesh(
-        new THREE.TorusGeometry(0.24, 0.0025, 8, 48),
-        new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.45 })
+      const orbitRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.14, 0.004, 12, 40),
+        new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.75 })
       );
-      track1.rotation.x = Math.PI / 2 + 0.28;
-      pivot1.add(track1);
+      orbitRing.rotation.x = Math.PI / 2.3;
+      coreGroup.add(orbitRing);
+      financeOrbitRing = orbitRing;
+      deskGroup.add(coreGroup);
 
-      const planet1 = new THREE.Mesh(
-        new THREE.SphereGeometry(0.038, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x00f0ff, emissiveIntensity: 1.8 })
+      // 3D Smartphone on Angled Dock (React Native · Expo · TypeScript)
+      phoneCanvas = document.createElement("canvas");
+      phoneCanvas.width = 240;
+      phoneCanvas.height = 420;
+      phoneCtx = phoneCanvas.getContext("2d");
+      phoneTexture = new THREE.CanvasTexture(phoneCanvas);
+
+      const phoneStandGroup = new THREE.Group();
+      phoneStandGroup.position.set(-0.72, 0.99, 0.16);
+      phoneStandGroup.rotation.y = 0.35;
+
+      const dockBase = new THREE.Mesh(
+        new THREE.BoxGeometry(0.16, 0.025, 0.18),
+        new THREE.MeshStandardMaterial({ color: 0x181c24, metalness: 0.85, roughness: 0.25 })
       );
-      planet1.position.set(0.24, 0.06, 0);
-      pivot1.add(planet1);
+      phoneStandGroup.add(dockBase);
 
-      holoSystemGroup.add(pivot1);
-      node1DispatchPivot = pivot1;
-
-      registerInteractable(planet1, {
-        id: "denver-node-dispatch",
-        name: "ORBIT ALPHA // MODEL DISPATCH ENGINE",
-        category: "NEURAL INFERENCE",
-        specs: "Local Ollama Llama-3.2 (28 tok/s) · LM Studio · Groq · Gemini API",
-        role: "Dispatches prompts to private local neural engines, bursting to cloud APIs only when complex reasoning is required.",
-        stationIdx: 1,
-        actionLabel: "INSPECT DISPATCH",
-        chapterIdx: 1,
-      });
-
-      // NODE 2: SQLite Encrypted Memory Vault
-      const pivot2 = new THREE.Group();
-      pivot2.position.y = 0.28;
-
-      const track2 = new THREE.Mesh(
-        new THREE.TorusGeometry(0.36, 0.0025, 8, 48),
-        new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.45 })
+      const phoneBody = new THREE.Mesh(
+        new THREE.BoxGeometry(0.16, 0.31, 0.018),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.2 })
       );
-      track2.rotation.x = Math.PI / 2 - 0.22;
-      pivot2.add(track2);
+      phoneBody.position.set(0, 0.17, 0);
+      phoneBody.rotation.x = -0.22;
+      phoneBody.castShadow = true;
+      phoneStandGroup.add(phoneBody);
 
-      const planet2 = new THREE.Mesh(
-        new THREE.SphereGeometry(0.034, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0x065f46, emissive: 0x10b981, emissiveIntensity: 1.8 })
+      const phoneScreen = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.142, 0.282),
+        new THREE.MeshBasicMaterial({ map: phoneTexture })
       );
-      planet2.position.set(-0.36, -0.05, 0);
-      pivot2.add(planet2);
+      phoneScreen.position.set(0, 0.172, 0.01);
+      phoneScreen.rotation.x = -0.22;
+      phoneStandGroup.add(phoneScreen);
 
-      // Orbiting Satellite / Moon (Vector Embeddings)
-      const moon2 = new THREE.Mesh(
-        new THREE.SphereGeometry(0.012, 12, 12),
-        new THREE.MeshBasicMaterial({ color: 0x6ee7b7 })
-      );
-      moon2.position.set(-0.41, -0.04, 0);
-      pivot2.add(moon2);
-
-      holoSystemGroup.add(pivot2);
-      node2MemoryPivot = pivot2;
-
-      registerInteractable(planet2, {
-        id: "denver-node-memory",
-        name: "ORBIT BETA // SQLITE MEMORY VAULT",
-        category: "VECTOR PERSISTENCE",
-        specs: "Tasks.db · Notes.db · Local FTS5 Vector Cache · Zero Cloud Sync",
-        role: "Maintains local persistent state, semantic embeddings, and project history across developer restarts.",
+      deskGroup.add(phoneStandGroup);
+      registerInteractable(phoneBody, {
+        id: "finance-phone",
+        name: "OFFLINE-FIRST MOBILE // EXPO SDK 58",
+        category: "~270 MOBILE TESTS",
+        specs: "React Native · TS (strict) · expo-router · TanStack Query · expo-sqlite · NativeWind",
+        role: "Works offline via expo-sqlite and syncs safely with idempotent requests and conflict handling. Tokens stay only in secure storage.",
         stationIdx: 2,
-        actionLabel: "INSPECT MEMORY",
-        chapterIdx: 2,
+        actionLabel: "INSPECT MOBILE APP",
       });
 
-      // NODE 3: Security & Gateway Protocol (Human-in-the-Loop)
-      const pivot3 = new THREE.Group();
-      pivot3.position.y = 0.26;
-
-      const track3 = new THREE.Mesh(
-        new THREE.TorusGeometry(0.46, 0.0025, 8, 48),
-        new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45 })
+      // 3-Bay PostgreSQL Storage Vault
+      const vaultGroup = new THREE.Group();
+      const vaultEnclosure = new THREE.Mesh(
+        new THREE.BoxGeometry(0.26, 0.18, 0.34),
+        new THREE.MeshStandardMaterial({ color: 0x181c24, metalness: 0.88, roughness: 0.2 })
       );
-      track3.rotation.x = Math.PI / 2 + 0.15;
-      pivot3.add(track3);
+      vaultEnclosure.position.set(0.82, 1.08, 0.05);
+      vaultEnclosure.castShadow = true;
+      vaultGroup.add(vaultEnclosure);
 
-      const planet3 = new THREE.Mesh(
-        new THREE.SphereGeometry(0.036, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0x92400e, emissive: 0xf59e0b, emissiveIntensity: 1.8 })
-      );
-      planet3.position.set(0, 0.05, 0.46);
-      pivot3.add(planet3);
+      for (let b = 0; b < 3; b++) {
+        const slot = new THREE.Mesh(
+          new THREE.BoxGeometry(0.22, 0.028, 0.01),
+          new THREE.MeshStandardMaterial({ color: 0x090b0e })
+        );
+        slot.position.set(0.82, 1.13 - b * 0.048, 0.221);
+        vaultGroup.add(slot);
 
-      // Saturn-like Shield Ring around Node 3
-      const ring3 = new THREE.Mesh(
-        new THREE.RingGeometry(0.045, 0.06, 24),
-        new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })
-      );
-      ring3.rotation.x = Math.PI / 2;
-      ring3.position.set(0, 0.05, 0.46);
-      pivot3.add(ring3);
-
-      holoSystemGroup.add(pivot3);
-      node3GatewayPivot = pivot3;
-
-      registerInteractable(planet3, {
-        id: "denver-node-gateway",
-        name: "ORBIT GAMMA // HUMAN GATEWAY GUARD",
-        category: "SECURITY CONTAINMENT",
-        specs: "Strict Allow/Deny Sandbox · Cryptographic Action Hashing",
-        role: "Prevents autonomous destructive writes. All shell scripts and file executions require explicit user approval.",
-        stationIdx: 0,
-        actionLabel: "INSPECT GATEWAY",
-        chapterIdx: 3,
+        const bayLed = new THREE.Mesh(
+          new THREE.SphereGeometry(0.007, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+        );
+        bayLed.position.set(0.9, 1.13 - b * 0.048, 0.223);
+        vaultGroup.add(bayLed);
+      }
+      deskGroup.add(vaultGroup);
+      registerInteractable(vaultEnclosure, {
+        id: "finance-db",
+        name: "POSTGRESQL 18 VAULT // TRIGGERS & IMPORT QUEUE",
+        category: "SECURITY & IMPORTS",
+        specs: "DB Triggers · JWT Auth · Import Review Queue (In Progress)",
+        role: "Enforces append-only rules and holds uploaded bank statement rows in a review queue: nothing posts without approval, with duplicate detection and balance reconciliation.",
+        stationIdx: 3,
+        actionLabel: "INSPECT VAULT",
       });
 
-      // 5. Floating 3D Telemetry Data Cards (Matching [FC-02], [R-5], [G-51] from Reference)
-      const createHoloCardCanvas = (tag: string, title: string, stat1: string, stat2: string, col: string) => {
-        const c = document.createElement("canvas");
-        c.width = 320;
-        c.height = 160;
-        const ctx = c.getContext("2d");
-        if (!ctx) return new THREE.CanvasTexture(c);
-
-        ctx.fillStyle = "rgba(7, 13, 22, 0.85)";
-        ctx.fillRect(0, 0, 320, 160);
-
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 3;
-        ctx.strokeRect(3, 3, 314, 154);
-
-        // Header Tag
-        ctx.fillStyle = col;
-        ctx.font = "bold 18px monospace";
-        ctx.fillText(`[ ${tag} ]`, 14, 28);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 15px monospace";
-        ctx.fillText(title, 14, 58);
-
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "12px monospace";
-        ctx.fillText(stat1, 14, 88);
-        ctx.fillText(stat2, 14, 114);
-
-        // Mini telemetry graph lines
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(14, 140);
-        for (let x = 14; x < 300; x += 15) {
-          ctx.lineTo(x, 140 - Math.random() * 14);
-        }
-        ctx.stroke();
-
-        const tex = new THREE.CanvasTexture(c);
-        return tex;
-      };
-
-      // Card 1: Node Dispatch
-      const cardTex1 = createHoloCardCanvas("FC-01", "NEURAL DISPATCH", "• Ollama: Llama-3.2 (28 t/s)", "• 0ms Cloud Egress / Offline", "#00f0ff");
-      const card1 = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.12), new THREE.MeshBasicMaterial({ map: cardTex1, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
-      card1.position.set(-0.32, 0.44, 0.05);
-      card1.rotation.y = 0.25;
-      holoSystemGroup.add(card1);
-      node1CardMesh = card1;
-
-      // Card 2: Memory Vault
-      const cardTex2 = createHoloCardCanvas("R-05", "SQLITE VAULT", "• Tasks.db & Notes.db Cache", "• FTS5 Vector Embeddings", "#10b981");
-      const card2 = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.12), new THREE.MeshBasicMaterial({ map: cardTex2, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
-      card2.position.set(0.32, 0.46, -0.05);
-      card2.rotation.y = -0.25;
-      holoSystemGroup.add(card2);
-      node2CardMesh = card2;
-
-      // Card 3: Security Gate
-      const cardTex3 = createHoloCardCanvas("G-51", "SECURITY GATEWAY", "• Human-in-the-Loop Barrier", "• Sandboxed Action Auditing", "#f59e0b");
-      const card3 = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.12), new THREE.MeshBasicMaterial({ map: cardTex3, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
-      card3.position.set(0.0, 0.52, 0.22);
-      holoSystemGroup.add(card3);
-      node3CardMesh = card3;
-
-      deskGroup.add(holoSystemGroup);
-      holoBaseGroupRef = holoSystemGroup;
-
-      // Peripherals on Tabletop
+      // Keyboard, Mouse & Mug
       const keyboard = new THREE.Mesh(
         new THREE.BoxGeometry(0.5, 0.022, 0.19),
         new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.45, metalness: 0.35 })
       );
-      keyboard.position.set(-0.1, 1.006, 0.36);
+      keyboard.position.set(-0.08, 1.006, 0.36);
       keyboard.castShadow = true;
       deskGroup.add(keyboard);
 
@@ -1203,119 +745,17 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
         new THREE.BoxGeometry(0.08, 0.035, 0.13),
         new THREE.MeshStandardMaterial({ color: 0x1f232d, roughness: 0.4 })
       );
-      mouse.position.set(0.34, 1.008, 0.36);
+      mouse.position.set(0.32, 1.008, 0.36);
       mouse.castShadow = true;
       deskGroup.add(mouse);
 
-      // Desktop Audio DAC
-      const audioDac = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.06, 0.16),
-        new THREE.MeshStandardMaterial({ color: 0x242832, metalness: 0.85, roughness: 0.25 })
-      );
-      audioDac.position.set(-0.75, 1.02, 0.22);
-      audioDac.castShadow = true;
-      deskGroup.add(audioDac);
-
-      const volumeKnob = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.022, 0.022, 0.025, 16),
-        new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.95, roughness: 0.1 })
-      );
-      volumeKnob.position.set(-0.75, 1.055, 0.22);
-      deskGroup.add(volumeKnob);
-
-      // Ceramic Mug
       const mug = new THREE.Mesh(
         new THREE.CylinderGeometry(0.038, 0.035, 0.09, 16),
         new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3, metalness: 0.1 })
       );
-      mug.position.set(0.72, 1.035, 0.32);
+      mug.position.set(0.56, 1.035, 0.32);
       mug.castShadow = true;
       deskGroup.add(mug);
-
-      // Studio Boom Mic
-      const boomArm = new THREE.Group();
-      const micPole1 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 8), legMat);
-      micPole1.position.set(-0.68, 1.16, -0.1);
-      micPole1.rotation.z = -0.38;
-      boomArm.add(micPole1);
-
-      const micCapsule = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.028, 0.028, 0.12, 16),
-        new THREE.MeshStandardMaterial({ color: 0x222630, metalness: 0.82, roughness: 0.2 })
-      );
-      micCapsule.position.set(-0.42, 1.4, 0.16);
-      micCapsule.rotation.z = 0.52;
-      micCapsule.castShadow = true;
-      boomArm.add(micCapsule);
-
-      const micRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.032, 0.005, 12, 24),
-        new THREE.MeshBasicMaterial({ color: 0x10b981 })
-      );
-      micRing.position.set(-0.42, 1.46, 0.16);
-      micRing.rotation.x = Math.PI / 2;
-      boomArm.add(micRing);
-
-      deskGroup.add(boomArm);
-      registerInteractable(micCapsule, {
-        id: "adenver-mic",
-        name: "BROADCAST BOOM MICROPHONE",
-        category: "VOICE CHAT INTERFACE",
-        specs: "Cardioid Condenser · Suspension Shockmount · Hardware Mute Ring",
-        role: "Hands-free natural speech interface streaming audio directly to local speech-to-text whisper daemons.",
-        stationIdx: 2,
-        actionLabel: "INSPECT AUDIO CHAIN",
-      });
-
-      // 3-Bay Desktop SQLite Memory Vault
-      const vaultGroup = new THREE.Group();
-      const vaultEnclosure = new THREE.Mesh(
-        new THREE.BoxGeometry(0.26, 0.18, 0.34),
-        new THREE.MeshStandardMaterial({ color: 0x181c24, metalness: 0.88, roughness: 0.2 })
-      );
-      vaultEnclosure.position.set(0.88, 1.08, 0.05);
-      vaultEnclosure.castShadow = true;
-      vaultGroup.add(vaultEnclosure);
-
-      for (let b = 0; b < 3; b++) {
-        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.028, 0.01), new THREE.MeshStandardMaterial({ color: 0x090b0e }));
-        slot.position.set(0.88, 1.13 - b * 0.048, 0.221);
-        vaultGroup.add(slot);
-
-        const bayLed = new THREE.Mesh(new THREE.SphereGeometry(0.007, 8, 8), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
-        bayLed.position.set(0.96, 1.13 - b * 0.048, 0.223);
-        vaultGroup.add(bayLed);
-      }
-      deskGroup.add(vaultGroup);
-      registerInteractable(vaultEnclosure, {
-        id: "adenver-vault",
-        name: "SQLITE 3-BAY MEMORY VAULT",
-        category: "PERSISTENT EMBEDDINGS",
-        specs: "Hot-Swap NVMe Trays · SQLite FTS5 · Local Vector Embeddings Cache",
-        role: "Isolated encrypted storage containing memory tables (Tasks.db, Notes.db, Context.db) without external cloud sync.",
-        stationIdx: 2,
-        actionLabel: "VIEW MEMORY STRUCTURE",
-      });
-
-      // Provider Status LEDs along front bezel
-      const providerLedGroup = new THREE.Group();
-      const providers: Array<{ id: "ollama" | "lmstudio" | "groq" | "gemini"; col: number; x: number }> = [
-        { id: "ollama", col: 0x00f0ff, x: -0.22 },
-        { id: "lmstudio", col: 0x38bdf8, x: -0.07 },
-        { id: "groq", col: 0xf59e0b, x: 0.08 },
-        { id: "gemini", col: 0x10b981, x: 0.23 },
-      ];
-      providers.forEach((p) => {
-        const isSelected = selectedProvider === p.id;
-        const led = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.012, 0.012, 0.01, 16),
-          new THREE.MeshBasicMaterial({ color: isSelected ? p.col : 0x334155 })
-        );
-        led.position.set(p.x, 1.25, -0.23);
-        led.rotation.x = Math.PI / 2;
-        providerLedGroup.add(led);
-      });
-      deskGroup.add(providerLedGroup);
 
       scene.add(deskGroup);
 
@@ -1356,11 +796,11 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
       chairGroup.position.set(0, 0, 0.92);
       scene.add(chairGroup);
       registerInteractable(seat, {
-        id: "adenver-chair",
-        name: "ERGONOMIC MESH TASK CHAIR",
+        id: "finance-chair",
+        name: "DEVELOPER WORKSTATION",
         category: "STUDIO HARDWARE",
-        specs: "3D Lumbar Support · Pneumatic Cylinder · 5-Star Caster Base",
-        role: "Designed for focused extended development sessions during multi-agent pipeline orchestration.",
+        specs: "Backend + Mobile Testing Setup",
+        role: "Overview of the My Finance development workstation.",
         stationIdx: 0,
         actionLabel: "OVERVIEW STUDIO",
       });
@@ -2492,21 +1932,18 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
             setInspectedObject(meta);
 
             // Direct object trigger shortcuts
-            if (meta.id.startsWith("denver-")) {
-              const chIdx = meta.chapterIdx !== undefined ? meta.chapterIdx : 0;
-              activateDenver(chIdx);
-            } else if (meta.id === "icu-monitor") {
+            if (meta.id === "icu-monitor") {
               soundManager.playClick();
               setIsCriticalAlert((prev) => !prev);
               setCurrentStepIdx(meta.stationIdx);
               setIsPlaying(false);
               isFlyingRef.current = true;
-            } else if (meta.id === "adenver-monitor") {
+            } else if (meta.id === "finance-monitor") {
               soundManager.playClick();
-              const providersList: Array<"ollama" | "lmstudio" | "groq" | "gemini"> = ["ollama", "lmstudio", "groq", "gemini"];
-              setSelectedProvider((prev) => {
-                const idx = providersList.indexOf(prev);
-                return providersList[(idx + 1) % providersList.length];
+              const modulesList: Array<"ledger" | "features" | "import" | "quality"> = ["ledger", "features", "import", "quality"];
+              setFinanceModule((prev) => {
+                const idx = modulesList.indexOf(prev);
+                return modulesList[(idx + 1) % modulesList.length];
               });
               setCurrentStepIdx(meta.stationIdx);
               setIsPlaying(false);
@@ -2558,48 +1995,16 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
       }
 
       // ===========================================================
-      // 3D SCI-FI HOLOGRAPHIC DOME & ORRERY ANIMATIONS
+      // MY FINANCE FLOATING TELEMETRY CORE ANIMATION
       // ===========================================================
-      if (activeProjectId === "adenver-ai") {
-        const isAwake = isDenverAwakeRef.current;
-        const speed = isAwake ? 2.8 : 1.0;
-
-        // Swirling Cyber Base Dial
-        if (holoDialOuterRing) {
-          holoDialOuterRing.rotation.z -= 0.006 * speed;
+      if (activeProjectId === "my-finance") {
+        if (financeCoreCube && !prefersReducedMotion) {
+          financeCoreCube.rotation.y = time * 0.7;
+          financeCoreCube.position.y = Math.sin(time * 2) * 0.015;
         }
-
-        // Swirling Nebula Galaxy Disc
-        if (holoNebulaParticles) {
-          holoNebulaParticles.rotation.y = time * 0.25 * speed;
+        if (financeOrbitRing && !prefersReducedMotion) {
+          financeOrbitRing.rotation.z = time * 0.45;
         }
-
-        // Rotating Holographic Grid Dome
-        if (holoDomeMesh) {
-          holoDomeMesh.rotation.y = time * 0.05 * speed;
-          (holoDomeMesh.material as THREE.MeshBasicMaterial).opacity = isAwake
-            ? 0.36 + Math.sin(time * 4) * 0.08
-            : 0.22;
-        }
-
-        // Pulsing Central Autonomous Core
-        if (holoCoreSun && holoCorePointLight) {
-          const corePulse = isAwake
-            ? 3.8 + Math.sin(time * 6) * 1.6
-            : 2.2 + Math.sin(time * 2) * 0.6;
-          (holoCoreSun.material as THREE.MeshStandardMaterial).emissiveIntensity = corePulse;
-          holoCorePointLight.intensity = corePulse * 1.2;
-        }
-
-        // Revolving 3D Planetary Architecture Nodes
-        if (node1DispatchPivot) node1DispatchPivot.rotation.y = time * 0.45 * speed;
-        if (node2MemoryPivot) node2MemoryPivot.rotation.y = -time * 0.32 * speed;
-        if (node3GatewayPivot) node3GatewayPivot.rotation.y = time * 0.22 * speed;
-
-        // Floating 3D HUD Telemetry Cards gentle bobbing
-        if (node1CardMesh) node1CardMesh.position.y = 0.44 + Math.sin(time * 2 + 1) * 0.015;
-        if (node2CardMesh) node2CardMesh.position.y = 0.46 + Math.sin(time * 2 + 2) * 0.015;
-        if (node3CardMesh) node3CardMesh.position.y = 0.52 + Math.sin(time * 2 + 3) * 0.015;
       }
 
       // ===========================================================
@@ -2609,29 +2014,18 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
         if (prefersReducedMotion) {
           camera.position.set(0, 2.5, 4.2);
           controls.target.set(0, 1.25, 0);
-        } else if (isDenverAwakeRef.current) {
-          // Push in smoothly on 3D Holographic Dome when Adenver AI is explaining
-          const targetPush = new THREE.Vector3(0, 1.62, 1.65);
-          const targetLook = new THREE.Vector3(0, 1.30, 0.15);
-          camera.position.lerp(targetPush, 0.04);
-          controls.target.lerp(targetLook, 0.045);
-          if (camera.fov !== 42) {
-            camera.fov = THREE.MathUtils.lerp(camera.fov, 42, 0.04);
-            camera.updateProjectionMatrix();
-          }
         } else {
           // Smooth continuous cinematic orbital flythrough per room
-          if (activeProjectId === "adenver-ai") {
-            // Elegant 360° orbital sweep around the workstation & glowing holographic dome
-            const orbitSpeed = 0.14;
+          if (activeProjectId === "my-finance") {
+            const orbitSpeed = 0.13;
             const t = time * orbitSpeed;
-            const radius = 3.65 + Math.sin(t * 1.4) * 0.45;
+            const radius = 3.6 + Math.sin(t * 1.4) * 0.4;
             const camX = Math.sin(t) * radius;
             const camZ = Math.cos(t) * radius;
-            const camY = 2.15 + Math.sin(t * 1.7) * 0.35;
+            const camY = 2.1 + Math.sin(t * 1.6) * 0.3;
 
             camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.04);
-            controls.target.lerp(new THREE.Vector3(0, 1.28 + Math.sin(t * 1.1) * 0.07, 0.1), 0.045);
+            controls.target.lerp(new THREE.Vector3(0, 1.26, 0.05), 0.045);
           } else if (activeProjectId === "icu-monitoring") {
             // Reverent clinical jib arc sweep across bed, headwall and bedside telemetry cart
             const orbitSpeed = 0.11;
@@ -2671,120 +2065,133 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
       // DYNAMIC SCREEN CANVAS DRAWING ROUTINES
       // -----------------------------------------------------------
       if (monitorCtx && dynamicTexture) {
-        // A. ADENVER AI DYNAMIC MONITOR DISPLAY
-        if (activeProjectId === "adenver-ai") {
+        // A. MYFINANCE DYNAMIC MONITOR DISPLAY
+        if (activeProjectId === "my-finance") {
           const w = 800;
           const h = 380;
+          const activeMod = financeModuleRef.current;
+
           monitorCtx.fillStyle = "#070a0f";
           monitorCtx.fillRect(0, 0, w, h);
 
-          monitorCtx.fillStyle = "#0d131d";
+          monitorCtx.fillStyle = "#0d1520";
           monitorCtx.fillRect(0, 0, w, 46);
-          monitorCtx.font = "bold 15px monospace";
-          monitorCtx.fillStyle = isDenverAwakeRef.current ? "#38bdf8" : "#00f0ff";
-          monitorCtx.fillText(
-            isDenverAwakeRef.current
-              ? "ADENVER AI // 3D HOLOGRAPHIC ORRERY ONLINE"
-              : "ADENVER AI // PERSONAL ASSISTANT DAEMON",
-            20,
-            29
-          );
+          monitorCtx.font = "bold 14px monospace";
+          monitorCtx.fillStyle = "#00f0ff";
+          monitorCtx.fillText("MYFINANCE // INR PERSONAL FINANCE (DEMO VIEW)", 20, 29);
 
-          monitorCtx.font = "12px monospace";
-          monitorCtx.fillStyle = isDenverAwakeRef.current ? "#38bdf8" : "#64748b";
-          monitorCtx.fillText(
-            isDenverAwakeRef.current ? "HOLOGRAPHIC DOME: 100% [PROJECTION ACTIVE]" : "v2.4-LOCAL · PYSIDE6 · ZERO TELEMETRY",
-            440,
-            29
-          );
+          monitorCtx.font = "bold 11px monospace";
+          monitorCtx.fillStyle = "#fbbf24";
+          monitorCtx.fillText("STATUS: IN ACTIVE DEVELOPMENT (NOT PUBLISHED)", 455, 29);
 
           monitorCtx.strokeStyle = "#1e293b";
-          monitorCtx.strokeRect(20, 60, w - 40, 88);
-          monitorCtx.fillStyle = "#0f172a";
-          monitorCtx.fillRect(20, 60, w - 40, 88);
+          monitorCtx.strokeRect(20, 58, w - 40, 86);
+          monitorCtx.fillStyle = "#0c1424";
+          monitorCtx.fillRect(20, 58, w - 40, 86);
 
-          const provColor =
-            selectedProvider === "ollama"
-              ? "#00f0ff"
-              : selectedProvider === "lmstudio"
-              ? "#38bdf8"
-              : selectedProvider === "groq"
-              ? "#f59e0b"
-              : "#10b981";
+          monitorCtx.font = "bold 16px monospace";
+          monitorCtx.fillStyle = "#38bdf8";
+          const panelTitle =
+            activeMod === "ledger"
+              ? "DOUBLE-ENTRY LEDGER & 18 INVARIANTS"
+              : activeMod === "features"
+              ? "8 CORE MODULES & OFFLINE-FIRST SYNC"
+              : activeMod === "import"
+              ? "BANK STATEMENT IMPORT QUEUE (IN PROGRESS)"
+              : "QUALITY, SECURITY & PLANNED ROADMAP";
+          monitorCtx.fillText(panelTitle, 35, 88);
 
-          monitorCtx.font = "bold 18px monospace";
-          monitorCtx.fillStyle = provColor;
-          monitorCtx.fillText(`ACTIVE ROUTE: [${selectedProvider.toUpperCase()}]`, 35, 95);
-
-          monitorCtx.font = "13px monospace";
-          monitorCtx.fillStyle = "#94a3b8";
-          if (selectedProvider === "ollama") {
-            monitorCtx.fillText("Local Llama-3.2 daemon · 100% offline · 28 tok/s · 0ms egress", 35, 122);
-          } else if (selectedProvider === "lmstudio") {
-            monitorCtx.fillText("Local HTTP endpoint · Q4_K_M quant · Private local RAM inference", 35, 122);
-          } else if (selectedProvider === "groq") {
-            monitorCtx.fillText("Cloud Ultra-Low Latency Llama-3.3-70b · 280 tok/s · TLS Encrypted", 35, 122);
+          monitorCtx.font = "12px monospace";
+          monitorCtx.fillStyle = "#cbd5e1";
+          if (activeMod === "ledger") {
+            monitorCtx.fillText("Exact decimals (never float) · Posted records reversed/corrected only", 35, 112);
+            monitorCtx.fillText("PostgreSQL 18 triggers + read-only command verifying 18 invariants", 35, 132);
+          } else if (activeMod === "features") {
+            monitorCtx.fillText("Accounts, transactions, categories, budgets, savings goals, loans,", 35, 112);
+            monitorCtx.fillText("receivables, reports · Offline expo-sqlite + idempotent conflict-safe sync", 35, 132);
+          } else if (activeMod === "import") {
+            monitorCtx.fillText("Upload statement -> review rows in queue -> approval required to post", 35, 112);
+            monitorCtx.fillText("Duplicate detection + reconciliation against statement balance", 35, 132);
           } else {
-            monitorCtx.fillText("Gemini 1.5 Flash API · Multimodal reasoning · 1M token context", 35, 122);
+            monitorCtx.fillText("~1,000 backend pytest tests + ~270 mobile tests · Secure token storage", 35, 112);
+            monitorCtx.fillText("12 phases across 4 releases · Planned next: Gemini AI & prod deploy", 35, 132);
           }
 
-          monitorCtx.fillStyle = "#0c1524";
-          monitorCtx.fillRect(20, 160, 360, 82);
-          monitorCtx.font = "bold 13px monospace";
-          monitorCtx.fillStyle = "#38bdf8";
-          monitorCtx.fillText("SQLITE MEMORY VAULT", 35, 185);
+          monitorCtx.fillStyle = "#0a121f";
+          monitorCtx.fillRect(20, 156, 372, 92);
+          monitorCtx.font = "bold 12px monospace";
+          monitorCtx.fillStyle = "#34d399";
+          monitorCtx.fillText("BACKEND STACK & INTEGRITY", 35, 180);
           monitorCtx.font = "11px monospace";
           monitorCtx.fillStyle = "#cbd5e1";
-          monitorCtx.fillText("• Tasks.db: 24 active records indexed", 35, 208);
-          monitorCtx.fillText("• Notes.db: 48 embeddings in local cache", 35, 226);
+          monitorCtx.fillText("• Django 5.2 LTS + DRF + Python 3.13", 35, 202);
+          monitorCtx.fillText("• PostgreSQL 18 + JWT · ~1,000 pytest tests", 35, 222);
+          monitorCtx.fillText("• 18 automated ledger invariant checks", 35, 240);
 
-          monitorCtx.fillStyle =
-            actionGateState === "approved"
-              ? "#064e3b"
-              : actionGateState === "blocked"
-              ? "#7f1d1d"
-              : "#18202f";
-          monitorCtx.fillRect(395, 160, w - 415, 82);
-
-          monitorCtx.font = "bold 13px monospace";
-          monitorCtx.fillStyle =
-            actionGateState === "approved"
-              ? "#34d399"
-              : actionGateState === "blocked"
-              ? "#f87171"
-              : "#fbbf24";
-          monitorCtx.fillText(
-            actionGateState === "approved"
-              ? "GATEWAY: [APPROVED]"
-              : actionGateState === "blocked"
-              ? "GATEWAY: [ACTION BLOCKED]"
-              : "GATEWAY: [ACTION PENDING]",
-            410,
-            185
-          );
-
+          monitorCtx.fillStyle = "#0a1628";
+          monitorCtx.fillRect(408, 156, w - 428, 92);
+          monitorCtx.font = "bold 12px monospace";
+          monitorCtx.fillStyle = "#22d3ee";
+          monitorCtx.fillText("MOBILE STACK (IN DEVELOPMENT)", 422, 180);
           monitorCtx.font = "11px monospace";
-          monitorCtx.fillStyle = "#f1f5f9";
-          monitorCtx.fillText(
-            actionGateState === "approved"
-              ? "✓ Permission verified · Audit log written (Demo)"
-              : actionGateState === "blocked"
-              ? "✕ Action denied by user · Aborted safely (Demo)"
-              : "⚠ High-risk script execution requested (Demo)",
-            410,
-            212
-          );
+          monitorCtx.fillStyle = "#cbd5e1";
+          monitorCtx.fillText("• React Native + Expo SDK 58 + TS (strict)", 422, 202);
+          monitorCtx.fillText("• expo-router · TanStack Query · expo-sqlite", 422, 222);
+          monitorCtx.fillText("• NativeWind · ~270 mobile tests", 422, 240);
 
           monitorCtx.fillStyle = "#090d14";
-          monitorCtx.fillRect(20, 256, w - 40, 102);
+          monitorCtx.fillRect(20, 260, w - 40, 98);
           monitorCtx.font = "12px monospace";
           monitorCtx.fillStyle = "#22d3ee";
-          monitorCtx.fillText("> user: 'Analyze harvest logistics and update SQLite storage'", 35, 284);
+          monitorCtx.fillText("PROCESS: Built in 12 phases across 4 releases (written spec + review per step)", 35, 288);
+          monitorCtx.fillStyle = "#34d399";
+          monitorCtx.fillText("DEMO ENTRY (FICTIONAL): DR Expense/Food ₹450.00  |  CR Cash Wallet ₹450.00", 35, 314);
           monitorCtx.fillStyle = "#94a3b8";
-          monitorCtx.fillText("  adenver_core: intent recognized -> dispatched to " + selectedProvider, 35, 308);
-          monitorCtx.fillText("  status: streaming response tokens -> validation check passed", 35, 332);
+          monitorCtx.fillText("LINKS: Private repository — Case study on request · Planned: Gemini AI", 35, 340);
 
           dynamicTexture.needsUpdate = true;
+
+          if (phoneCtx && phoneTexture) {
+            phoneCtx.fillStyle = "#060b12";
+            phoneCtx.fillRect(0, 0, 240, 420);
+
+            phoneCtx.fillStyle = "#0d1a26";
+            phoneCtx.fillRect(0, 0, 240, 56);
+            phoneCtx.font = "bold 13px monospace";
+            phoneCtx.fillStyle = "#00f0ff";
+            phoneCtx.fillText("MYFINANCE (INR)", 16, 26);
+            phoneCtx.font = "10px monospace";
+            phoneCtx.fillStyle = "#fbbf24";
+            phoneCtx.fillText("EXPO SDK 58 · IN DEV", 16, 44);
+
+            const cards = [
+              { title: "DOUBLE-ENTRY LEDGER", sub: "Exact Decimal · DB Triggers", col: "#38bdf8", key: "ledger" },
+              { title: "OFFLINE + 8 MODULES", sub: "expo-sqlite · Idempotent Sync", col: "#10b981", key: "features" },
+              { title: "IMPORT REVIEW QUEUE", sub: "Approval Gate · Reconcile", col: "#f59e0b", key: "import" },
+            ];
+
+            cards.forEach((c, idx) => {
+              const y = 74 + idx * 94;
+              const isFocus = activeMod === c.key;
+              phoneCtx!.fillStyle = isFocus ? "#0f2336" : "#0b111c";
+              phoneCtx!.fillRect(14, y, 212, 78);
+              phoneCtx!.strokeStyle = isFocus ? c.col : "#1e293b";
+              phoneCtx!.lineWidth = isFocus ? 2 : 1;
+              phoneCtx!.strokeRect(14, y, 212, 78);
+
+              phoneCtx!.font = "bold 11.5px monospace";
+              phoneCtx!.fillStyle = c.col;
+              phoneCtx!.fillText(c.title, 24, y + 30);
+              phoneCtx!.font = "10.5px monospace";
+              phoneCtx!.fillStyle = "#cbd5e1";
+              phoneCtx!.fillText(c.sub, 24, y + 54);
+            });
+
+            phoneCtx.font = "10px monospace";
+            phoneCtx.fillStyle = "#94a3b8";
+            phoneCtx.fillText("FICTIONAL DEMO · SECURE AUTH", 24, 386);
+            phoneTexture.needsUpdate = true;
+          }
         }
 
         // B. SMART ICU DYNAMIC MONITOR DISPLAY
@@ -2991,20 +2398,17 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
       if (dynamicTexture) {
         dynamicTexture.dispose();
       }
+      if (phoneTexture) {
+        phoneTexture.dispose();
+      }
       renderer.dispose();
     };
-  }, [activeProjectId, isCriticalAlert, selectedProvider, actionGateState, etsFilter, filteredEtsRecords, etsFilterSubtotal, etsGlobalTotals, activateDenver]);
+  }, [activeProjectId, isCriticalAlert, etsFilter, filteredEtsRecords, etsFilterSubtotal, etsGlobalTotals]);
 
   // Handlers
-  const handleSelectProvider = (provider: "ollama" | "lmstudio" | "groq" | "gemini") => {
+  const handleSelectFinanceModule = (mod: "ledger" | "features" | "import" | "quality") => {
     soundManager.playClick();
-    setSelectedProvider(provider);
-    setIsPlaying(false);
-  };
-
-  const handleGateAction = (action: "approved" | "blocked") => {
-    soundManager.playSnap();
-    setActionGateState(action);
+    setFinanceModule(mod);
     setIsPlaying(false);
   };
 
@@ -3019,8 +2423,6 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
     setEtsFilter(filter);
     setIsPlaying(false);
   };
-
-  const currentChapter = ADENVER_CHAPTERS[denverChapterIdx];
 
   return (
     <div
@@ -3042,10 +2444,8 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
           <div className="px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-zinc-800 font-mono text-xs text-white flex items-center gap-2 shadow-lg">
             <span
               className={`w-2 h-2 rounded-full ${
-                activeProjectId === "adenver-ai"
-                  ? isDenverAwake
-                    ? "bg-cyan-400 animate-ping"
-                    : "bg-cyan-400"
+                activeProjectId === "my-finance"
+                  ? "bg-cyan-400"
                   : activeProjectId === "icu-monitoring"
                   ? isCriticalAlert
                     ? "bg-red-500 animate-ping"
@@ -3054,10 +2454,8 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
               }`}
             />
             <span className="font-bold tracking-wider">
-              {activeProjectId === "adenver-ai"
-                ? isDenverAwake
-                  ? "ADENVER AI // 3D HOLOGRAPHIC DOME ONLINE"
-                  : "ADENVER AI // WORKSTATION"
+              {activeProjectId === "my-finance"
+                ? "MYFINANCE // INR LEDGER (IN DEVELOPMENT)"
                 : activeProjectId === "icu-monitoring"
                 ? "SMART ICU // CRITICAL CARE"
                 : "SRI BASAVESHWARA HARVESTING & CO."}
@@ -3067,26 +2465,6 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
 
         {/* Right: Quick Action Controls */}
         <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
-          {/* Voice Trigger in Adenver AI */}
-          {activeProjectId === "adenver-ai" && (
-            <button
-              onClick={startVoiceListener}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer shadow-lg backdrop-blur-md border ${
-                isListening
-                  ? "bg-red-500 text-white border-red-400 animate-pulse shadow-[0_0_18px_rgba(239,68,68,0.7)]"
-                  : isDenverAwake
-                  ? "bg-cyan-400 text-black border-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.6)]"
-                  : "bg-cyan-950/80 border-cyan-800 text-cyan-300 hover:bg-cyan-900 hover:text-white"
-              }`}
-              title="Voice activate: say 'Hey Adenver' or click to awaken 3D hologram tour"
-            >
-              <Mic className={`w-3.5 h-3.5 ${isListening ? "animate-bounce" : ""}`} />
-              <span className="hidden xs:inline">
-                {isListening ? "LISTENING..." : isDenverAwake ? "HOLOGRAM ACTIVE" : "🎙️ HEY ADENVER"}
-              </span>
-            </button>
-          )}
-
           {/* Details / Info Toggle Button */}
           <button
             onClick={() => {
@@ -3125,115 +2503,9 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
       </div>
 
       {/* ============================================================== */}
-      {/* 3D HOLOGRAPHIC EXPLANATION HUD (WAKES ON "HEY ADENVER" OR CLICK) */}
-      {/* ============================================================== */}
-      {activeProjectId === "adenver-ai" && isDenverAwake && (
-        <div className="relative z-30 mx-3 sm:mx-6 p-4 sm:p-5 rounded-2xl bg-black/92 backdrop-blur-2xl border border-cyan-400/60 shadow-[0_0_35px_rgba(6,182,212,0.3)] max-w-xl transition-all animate-in fade-in zoom-in-95 duration-250 pointer-events-auto">
-          {/* Header Bar */}
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-cyan-900/60">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-cyan-400 animate-pulse" />
-              <div>
-                <span className="font-mono text-xs font-bold text-cyan-300 tracking-wider block">
-                  3D HOLOGRAPHIC PROJECTION // ADENVER AI ARCHITECTURE
-                </span>
-                <span className="font-mono text-[10px] text-zinc-400 uppercase">
-                  NODE {currentChapter.id} / 04 : {currentChapter.subtitle}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {/* Sound Voice Mute Toggle */}
-              <button
-                onClick={() => {
-                  soundManager.playClick();
-                  setIsSpeechMuted((prev) => {
-                    if (!prev && typeof window !== "undefined" && "speechSynthesis" in window) {
-                      window.speechSynthesis.cancel();
-                    }
-                    return !prev;
-                  });
-                }}
-                className="p-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
-                title={isSpeechMuted ? "Unmute Voice" : "Mute Voice"}
-              >
-                {isSpeechMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-cyan-400" />}
-              </button>
-
-              <button
-                onClick={dismissDenver}
-                className="text-zinc-400 hover:text-white font-mono text-xs px-1 cursor-pointer"
-                title="Dismiss Holographic HUD"
-              >
-                ✕
-              </button>
-            </div>
-          </div>
-
-          {/* Equalizer Visualizer */}
-          <div className="flex items-center gap-1 my-2 py-1 px-2.5 rounded-lg bg-cyan-950/40 border border-cyan-900/40">
-            <div className="flex items-center gap-0.5 h-3">
-              {[40, 90, 60, 100, 75, 45, 85, 30, 95, 70, 50].map((h, i) => (
-                <span
-                  key={i}
-                  style={{ height: `${h}%` }}
-                  className="w-1 bg-cyan-400 rounded-full animate-pulse"
-                />
-              ))}
-            </div>
-            <span className="font-mono text-[10px] text-cyan-300 uppercase tracking-widest pl-2">
-              HOLOGRAPHIC DOME ACTIVE · LIVE 3D ORRERY TELEMETRY
-            </span>
-          </div>
-
-          {/* Chapter Content */}
-          <div className="my-2.5">
-            <h4 className="font-mono text-sm font-bold text-white tracking-wide mb-1.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: currentChapter.color }} />
-              {currentChapter.title}
-            </h4>
-
-            <p className="font-mono text-xs text-cyan-100/90 leading-relaxed italic mb-2.5 p-2 rounded bg-cyan-950/30 border border-cyan-800/40">
-              "{currentChapter.speechText}"
-            </p>
-
-            <ul className="space-y-1 my-2">
-              {currentChapter.bullets.map((b, idx) => (
-                <li key={idx} className="font-mono text-[11px] text-zinc-300 flex items-start gap-1.5">
-                  <span className="text-cyan-400 mt-0.5">▸</span>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Footer Controls & Next Chapter */}
-          <div className="flex items-center justify-between pt-2 border-t border-cyan-900/60 text-[10px] font-mono">
-            <span className="text-zinc-400">{currentChapter.specs}</span>
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={handlePrevDenverChapter}
-                className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white cursor-pointer"
-              >
-                PREV
-              </button>
-              <button
-                onClick={handleNextDenverChapter}
-                className="px-3 py-1 rounded bg-cyan-400 text-black font-bold hover:bg-cyan-300 transition-colors cursor-pointer flex items-center gap-1 shadow-[0_0_12px_rgba(34,211,238,0.5)]"
-              >
-                <span>NEXT NODE</span>
-                <ChevronRight className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ============================================================== */}
       {/* 3D OBJECT INSPECTOR HUD CARD (Hover / Click Feedback)          */}
       {/* ============================================================== */}
-      {inspectedObject && !isDenverAwake && (
+      {inspectedObject && (
         <div className="relative z-30 mx-3 sm:mx-6 p-3 sm:p-3.5 rounded-2xl bg-black/90 backdrop-blur-xl border border-cyan-500/40 shadow-[0_0_25px_rgba(6,182,212,0.15)] max-w-md transition-all animate-in fade-in slide-in-from-top-2 duration-150 pointer-events-auto">
           <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-zinc-800">
             <div className="flex items-center gap-2">
@@ -3259,17 +2531,13 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
               <button
                 onClick={() => {
                   soundManager.playClick();
-                  if (inspectedObject.id.startsWith("denver-")) {
-                    activateDenver(inspectedObject.chapterIdx || 0);
-                  } else {
-                    setCurrentStepIdx(inspectedObject.stationIdx);
-                    setIsPlaying(false);
-                    isFlyingRef.current = true;
-                  }
+                  setCurrentStepIdx(inspectedObject.stationIdx);
+                  setIsPlaying(false);
+                  isFlyingRef.current = true;
                 }}
                 className="px-2 py-0.5 rounded bg-cyan-400 text-black font-mono text-[10px] font-bold hover:bg-cyan-300 transition-colors cursor-pointer"
               >
-                {inspectedObject.id.startsWith("denver-") ? "EXPLORE" : "FOCUS 3D"}
+                FOCUS 3D
               </button>
               <button
                 onClick={() => setInspectedObject(null)}
@@ -3306,7 +2574,7 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
           </p>
 
           <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 pt-2 border-t border-zinc-900">
-            <span>STYLIZED PROCEDURAL 3D MESHES · 3D HOLOGRAPHIC PROJECTION</span>
+            <span>STYLIZED PROCEDURAL 3D MESHES</span>
             <button
               onClick={() => setIsInfoOpen(false)}
               className="text-zinc-400 hover:text-white underline cursor-pointer"
@@ -3324,63 +2592,45 @@ export const ThreeRoomCanvas: React.FC<ThreeRoomCanvasProps> = ({
         <div className="w-full max-w-4xl mx-auto p-2 sm:p-2.5 rounded-2xl bg-black/85 backdrop-blur-xl border border-zinc-800 shadow-2xl pointer-events-auto flex flex-col gap-2">
           {/* Top Row: Room-Specific Working Signature Controls */}
           <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-            {/* 1. ADENVER AI CONTROLS */}
-            {activeProjectId === "adenver-ai" && (
+            {/* 1. MYFINANCE CONTROLS */}
+            {activeProjectId === "my-finance" && (
               <>
                 <div className="flex items-center gap-1.5 flex-wrap">
+                  <Wallet className="w-3 h-3 text-cyan-400" />
                   <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-wider">
-                    ROUTE:
+                    PANEL:
                   </span>
-                  {(["ollama", "lmstudio", "groq", "gemini"] as const).map((prov) => (
+                  {(
+                    [
+                      { id: "ledger", label: "LEDGER & 18 CHECKS" },
+                      { id: "features", label: "MODULES & SYNC" },
+                      { id: "import", label: "IMPORT QUEUE" },
+                      { id: "quality", label: "TESTS & PROCESS" },
+                    ] as const
+                  ).map((mod) => (
                     <button
-                      key={prov}
-                      onClick={() => handleSelectProvider(prov)}
+                      key={mod.id}
+                      onClick={() => handleSelectFinanceModule(mod.id)}
                       className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono text-[10px] font-bold tracking-wider transition-all cursor-pointer ${
-                        selectedProvider === prov
+                        financeModule === mod.id
                           ? "bg-cyan-400 text-black shadow-[0_0_12px_rgba(34,211,238,0.5)] scale-105"
                           : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                       }`}
                     >
-                      {prov.toUpperCase()}
+                      {mod.label}
                     </button>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <button
-                    onClick={() => activateDenver(0)}
-                    className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono text-[9.5px] sm:text-[10px] font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
-                      isDenverAwake
-                        ? "bg-cyan-400 text-black border-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
-                        : "bg-cyan-950/60 text-cyan-300 border-cyan-800 hover:bg-cyan-900"
-                    }`}
-                  >
-                    <Zap className="w-3 h-3 text-cyan-400" />
-                    <span>3D HOLOGRAM EXPLANATION</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleGateAction("approved")}
-                    className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono text-[9.5px] sm:text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
-                      actionGateState === "approved"
-                        ? "bg-emerald-500 text-black shadow-[0_0_12px_rgba(16,185,129,0.5)]"
-                        : "bg-emerald-950/60 text-emerald-300 border border-emerald-800 hover:bg-emerald-900"
-                    }`}
-                  >
+                <div className="flex items-center gap-2 font-mono text-[10px]">
+                  <span className="flex items-center gap-1 text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-0.5 rounded-full font-bold">
                     <CheckCircle2 className="w-3 h-3" />
-                    <span>ALLOW</span>
-                  </button>
-                  <button
-                    onClick={() => handleGateAction("blocked")}
-                    className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono text-[9.5px] sm:text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
-                      actionGateState === "blocked"
-                        ? "bg-red-500 text-white shadow-[0_0_12px_rgba(239,68,68,0.5)]"
-                        : "bg-red-950/60 text-red-300 border border-red-800 hover:bg-red-900"
-                    }`}
-                  >
-                    <XCircle className="w-3 h-3" />
-                    <span>DENY</span>
-                  </button>
+                    ~1,000 + ~270 TESTS
+                  </span>
+                  <span className="hidden sm:flex items-center gap-1 text-amber-300">
+                    <Smartphone className="w-3 h-3" />
+                    IN DEVELOPMENT
+                  </span>
                 </div>
               </>
             )}

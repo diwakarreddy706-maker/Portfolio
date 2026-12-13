@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, lenisRef }) => {
           </h2>
 
           <p className="text-zinc-400 text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-            Open to software engineering roles, technical internships, and building high-performance digital systems.
+            Seeking a software developer role, technical collaborations, and opportunities to build practical digital products.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 mb-20">

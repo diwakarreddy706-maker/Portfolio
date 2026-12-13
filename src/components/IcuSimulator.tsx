@@ -119,7 +119,7 @@ const REAL_PIPELINE_STAGES = [
   { id: "flask", label: "Flask & Socket.IO", sub: "Real-time Telemetry Ingestion" },
   { id: "rf", label: "Random Forest Engine", sub: "Sepsis Risk Classifier" },
   { id: "firebase", label: "Firebase & Web UI", sub: "Cloud Persistence & Telemetry" },
-  { id: "alerts", label: "Buzzer & Local LLM", sub: "Audio Alert · Ollama Handover" },
+  { id: "alerts", label: "Buzzer & Summary", sub: "Audio Alert · Status Handover" },
 ];
 
 export const IcuSimulator: React.FC = () => {

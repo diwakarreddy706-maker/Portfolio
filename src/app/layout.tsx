@@ -36,13 +36,13 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Diwakar Reddy | Full-stack & AI Developer, Bengaluru",
+  title: "Diwakar Reddy | Software & Web Developer, Bengaluru",
   description:
-    "Portfolio of Diwakar Reddy, Computer Science and Design student at RRCE, Bengaluru. Full-stack & AI developer crafting practical software and web systems with Python, React, Django, and local AI.",
+    "Portfolio of Diwakar Reddy, Computer Science and Design student at RRCE, Bengaluru. Skills in HTML, CSS, JavaScript, React.js, SQL, and basic Java, Python, and Django.",
   openGraph: {
-    title: "Diwakar Reddy | Full-stack & AI Developer, Bengaluru",
+    title: "Diwakar Reddy | Software & Web Developer, Bengaluru",
     description:
-      "Portfolio of Diwakar Reddy, Computer Science and Design student at RRCE, Bengaluru. Full-stack & AI developer crafting practical software and web systems with Python, React, Django, and local AI.",
+      "Portfolio of Diwakar Reddy, Computer Science and Design student at RRCE, Bengaluru. Skills in HTML, CSS, JavaScript, React.js, SQL, and basic Java, Python, and Django.",
     url: siteUrl,
     type: "website",
     images: [
@@ -50,15 +50,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Diwakar Reddy - Full-stack & AI Developer",
+        alt: "Diwakar Reddy - Software & Web Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Diwakar Reddy | Full-stack & AI Developer, Bengaluru",
+    title: "Diwakar Reddy | Software & Web Developer, Bengaluru",
     description:
-      "Portfolio of Diwakar Reddy, Computer Science and Design student at RRCE, Bengaluru. Full-stack & AI developer crafting practical software and web systems with Python, React, Django, and local AI.",
+      "Portfolio of Diwakar Reddy, Computer Science and Design student at RRCE, Bengaluru. Skills in HTML, CSS, JavaScript, React.js, SQL, and basic Java, Python, and Django.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -75,9 +75,9 @@ const personJsonLd = {
   familyName: "Reddy",
   url: siteUrl,
   email: "diwakarreddy706@gmail.com",
-  jobTitle: "Full-stack & AI Developer",
+  jobTitle: "Software & Web Developer",
   description:
-    "Computer Science and Design student at Rajarajeswari College of Engineering building practical software, AI applications, and responsive web systems.",
+    "Computer Science and Design student at Rajarajeswari College of Engineering with skills in HTML, CSS, JavaScript, React.js, SQL, and basic Java, Python, and Django.",
   alumniOf: {
     "@type": "EducationalOrganization",
     name: "Rajarajeswari College of Engineering (RRCE), Bengaluru",
@@ -94,13 +94,17 @@ const personJsonLd = {
     "https://www.instagram.com/_diwakar__12?mdxt=b2gyeGdpcWcyN3Bx&utm_source=qr",
   ],
   knowsAbout: [
-    "Python",
+    "HTML",
+    "CSS",
+    "JavaScript",
     "React.js",
+    "Java",
+    "Python",
     "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "React Native",
     "SQL",
-    "Artificial Intelligence",
-    "PySide6",
-    "Next.js",
     "TypeScript",
   ],
 };

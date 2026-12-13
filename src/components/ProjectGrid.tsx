@@ -27,11 +27,11 @@ const PreviewSkeleton: React.FC<{ color: string; label: string }> = ({ color, la
   </div>
 );
 
-const AdenverPreview = dynamic(
-  () => import("./previews/AdenverPreview").then((mod) => mod.AdenverPreview),
+const MyFinancePreview = dynamic(
+  () => import("./previews/MyFinancePreview").then((mod) => mod.MyFinancePreview),
   {
     ssr: false,
-    loading: () => <PreviewSkeleton color="#00f0ff" label="ADENVER AI" />,
+    loading: () => <PreviewSkeleton color="#00f0ff" label="MY FINANCE" />,
   }
 );
 
@@ -83,7 +83,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 }) => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [is3DRoomOpen, setIs3DRoomOpen] = useState(false);
-  const [active3DRoomId, setActive3DRoomId] = useState<string>("adenver-ai");
+  const [active3DRoomId, setActive3DRoomId] = useState<string>("my-finance");
 
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -186,7 +186,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
   const projectSequenceMeta = [
     {
       seq: "01",
-      domain: "LOCAL AI & NEURAL VAULT",
+      domain: "DJANGO 5.2 · POSTGRESQL 18 · EXPO SDK 58",
       accent: "#00f0ff",
       accentBorder: "border-cyan-500/50",
       accentText: "text-cyan-300",
@@ -195,21 +195,21 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
     },
     {
       seq: "02",
-      domain: "HEALTHCARE IOT & SEPSIS ML",
-      accent: "#14b8a6",
-      accentBorder: "border-teal-500/50",
-      accentText: "text-teal-300",
-      accentBg: "bg-teal-950/80 hover:bg-[#14b8a6]",
-      accentGlow: "hover:shadow-[0_0_25px_rgba(20,184,166,0.45)]",
-    },
-    {
-      seq: "03",
       domain: "AGRIBUSINESS ERP & LEDGER",
       accent: "#f59e0b",
       accentBorder: "border-amber-500/50",
       accentText: "text-amber-300",
       accentBg: "bg-amber-950/80 hover:bg-[#f59e0b]",
       accentGlow: "hover:shadow-[0_0_25px_rgba(245,158,11,0.45)]",
+    },
+    {
+      seq: "03",
+      domain: "HEALTHCARE IOT & SEPSIS ML",
+      accent: "#14b8a6",
+      accentBorder: "border-teal-500/50",
+      accentText: "text-teal-300",
+      accentBg: "bg-teal-950/80 hover:bg-[#14b8a6]",
+      accentGlow: "hover:shadow-[0_0_25px_rgba(20,184,166,0.45)]",
     },
   ];
 
@@ -253,7 +253,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 
                   {/* Visual Mockup Container (scales 1.05 on hover) */}
                   <div className="w-[88%] h-[82%] rounded-xl bg-black/95 border border-[#222222] p-3 sm:p-4 flex flex-col justify-between shadow-2xl relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-105">
-                    {project.id === "adenver-ai" && <AdenverPreview />}
+                    {project.id === "my-finance" && <MyFinancePreview />}
                     {project.id === "icu-monitoring" && <IcuPreview />}
                     {project.id === "ets-expense" && <EtsPreview />}
                   </div>
@@ -310,9 +310,14 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
                       </button>
                     </div>
 
-                    {/* Small text-link row for Code / Demo / Video (rendered only when that link exists) */}
-                    {(project.repoUrl || project.demoUrl || project.videoUrl) && (
+                    {/* Small text-link row for Code / Demo / Video / Note */}
+                    {(project.repoUrl || project.demoUrl || project.videoUrl || project.linkNote) && (
                       <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400 pt-1">
+                        {project.linkNote && !project.repoUrl && (
+                          <span className="inline-flex items-center gap-1.5 py-1 text-zinc-400 italic">
+                            <span>{project.linkNote}</span>
+                          </span>
+                        )}
                         {project.repoUrl && (
                           <a
                             href={project.repoUrl}
@@ -421,6 +426,15 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
               {activeProject.description}
             </p>
 
+            {activeProject.processNote && (
+              <div className="mb-6 p-3.5 rounded-xl bg-cyan-950/25 border border-cyan-900/50 text-xs font-mono text-cyan-200">
+                <span className="text-cyan-400 font-bold uppercase tracking-wider mr-2">
+                  PROCESS NOTE:
+                </span>
+                <span>{activeProject.processNote}</span>
+              </div>
+            )}
+
             {activeProject.highlights && (
               <div className="mb-6 space-y-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block font-semibold">
@@ -476,13 +490,18 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
               </div>
             )}
 
-            {/* Project Links & Proof (Code, Demo, Video) */}
-            {(activeProject.repoUrl || activeProject.demoUrl || activeProject.videoUrl) && (
+            {/* Project Links & Proof (Code, Demo, Video, or Private Note) */}
+            {(activeProject.repoUrl || activeProject.demoUrl || activeProject.videoUrl || activeProject.linkNote) && (
               <div className="mb-8">
                 <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3 font-semibold">
                   PROJECT LINKS:
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
+                  {activeProject.linkNote && !activeProject.repoUrl && (
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900/80 border border-zinc-800 text-zinc-300 font-mono text-xs">
+                      {activeProject.linkNote}
+                    </span>
+                  )}
                   {activeProject.repoUrl && (
                     <a
                       href={activeProject.repoUrl}
@@ -526,13 +545,13 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
                 onClick={() => handleOpen3DRoom(activeProject.id)}
                 style={{
                   backgroundColor:
-                    activeProject.id === "adenver-ai"
+                    activeProject.id === "my-finance"
                       ? "#00f0ff"
                       : activeProject.id === "icu-monitoring"
                       ? "#14b8a6"
                       : "#f59e0b",
                   boxShadow:
-                    activeProject.id === "adenver-ai"
+                    activeProject.id === "my-finance"
                       ? "0 0 25px rgba(0,240,255,0.4)"
                       : activeProject.id === "icu-monitoring"
                       ? "0 0 25px rgba(20,184,166,0.4)"

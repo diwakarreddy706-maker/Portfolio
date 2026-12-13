@@ -17,12 +17,12 @@ export const personalInfo = {
   degreeFull: "Bachelor of Engineering (B.E) in Computer Science and Design",
   institution: "Rajarajeswari College of Engineering (RRCE), Bengaluru",
   cgpa: "7.00",
-  academicPeriod: "Sept 2023 - Present",
-  bioHeadline: "COMPUTER SCIENCE & DESIGN STUDENT CRAFTING PRACTICAL SOFTWARE & WEB SYSTEMS.",
+  academicPeriod: "Sept 2023 - 2027 (expected)",
+  bioHeadline: "COMPUTER SCIENCE & DESIGN STUDENT SEEKING A SOFTWARE DEVELOPER ROLE.",
   bioBody:
-    "Computer Science and Design student at Rajarajeswari College of Engineering with skills in HTML, CSS, JavaScript, React.js, Basic Java, Python, Django, and SQL. Experienced in developing academic, personal, and business-focused software projects with a focus on responsive interfaces, application functionality, and practical problem-solving. Looking to apply technical skills in a professional environment and contribute to real-world software development projects while continuously improving development skills.",
+    "Computer Science and Design student with skills in HTML, CSS and JavaScript and basic knowledge of Java, Python and Django. Has worked on academic and personal projects with a focus on responsive interfaces and practical problem-solving. Seeking a software developer role to apply these skills and keep learning.",
   voiceStatement:
-    "A Computer Science and Design engineering student looking to apply technical skills in a professional environment and contribute to real-world software development projects while continuously improving development skills.",
+    "Computer Science and Design student with skills in HTML, CSS and JavaScript and basic knowledge of Java, Python and Django. Seeking a software developer role to apply these skills and keep learning.",
   linkedin: "https://www.linkedin.com/in/diwakar-reddy-10141b448",
   github: "https://github.com/diwakarreddy706-maker",
   instagram: "https://www.instagram.com/_diwakar__12?mdxt=b2gyeGdpcWcyN3Bx&utm_source=qr",
@@ -42,7 +42,7 @@ export const metadataStrip = [
   {
     iconType: "badge",
     tag: "PRIMARY SKILLS",
-    value: "PYTHON, REACT, DJANGO & SQL",
+    value: "HTML, CSS, JS, REACT & SQL",
   },
 ];
 
@@ -52,21 +52,21 @@ export const approachPhases = [
     step: "01 DISCOVER AND ANALYSIS",
     title: "Discover & Analyze",
     description:
-      "Understand practical problem constraints, assess user interaction flows, and structure clean data schemas across relational and local databases.",
+      "Understand practical problem constraints, map user workflows, and design structured SQL schemas across MySQL and PostgreSQL.",
   },
   {
     num: "02",
     step: "02 DESIGN AND IMPLEMENT",
     title: "Design & Implement",
     description:
-      "Engineer desktop AI architectures with PySide6/SQLite, responsive web applications with Python/Django & React.js, and secure multi-provider routing.",
+      "Build responsive web interfaces with HTML, CSS, JavaScript, and React.js, backed by Python, Django, Django REST Framework, and React Native.",
   },
   {
     num: "03",
     step: "03 DELIVER AND TEST",
     title: "Deliver & Test",
     description:
-      "Implement permission validation, test real-time cloud data flows with Firebase, and deliver structured database applications with MySQL.",
+      "Validate backend reliability with automated test suites, test mobile apps directly on a physical phone, and deploy working applications online.",
   },
 ];
 
@@ -76,6 +76,8 @@ export interface Project {
   category: string;
   subtitle?: string;
   statusBadge?: string;
+  processNote?: string;
+  linkNote?: string;
   description: string;
   technologies: string[];
   featured?: boolean;
@@ -88,73 +90,82 @@ export interface Project {
 
 export const portfolioProjects: Project[] = [
   {
-    id: "adenver-ai",
-    title: "ADENVER AI – Local-First Personal AI Assistant",
-    category: "LOCAL AI & DESKTOP AUTOMATION",
-    repoUrl: "https://github.com/diwakarreddy706-maker/Adenver-AI",
+    id: "my-finance",
+    title: "MyFinance — Secure Personal Finance App (INR)",
+    category: "FULL-STACK & MOBILE PERSONAL FINANCE",
+    statusBadge: "In active development (not published)",
+    processNote:
+      "Built in 12 phases across 4 releases with a written spec and review for every step.",
+    linkNote: "Case study on request (private repository)",
     description:
-      "Desktop-based personal AI assistant with an interactive PySide6/Qt GUI supporting natural-language conversations, voice interaction, and local-first SQLite memory management.",
+      "A secure cross-platform personal finance app with a double-entry ledger, built phase by phase with automated integrity checks.",
     technologies: [
-      "Python",
-      "PySide6",
-      "SQLite",
-      "Qt",
-      "Ollama",
-      "LM Studio",
-      "Groq API",
-      "Gemini API",
+      "Django 5.2 LTS",
+      "Django REST Framework",
+      "PostgreSQL 18",
+      "JWT Auth",
+      "Python 3.13",
+      "pytest",
+      "React Native",
+      "Expo (SDK 58)",
+      "TypeScript (strict)",
+      "expo-router",
+      "TanStack Query",
+      "expo-sqlite",
+      "NativeWind",
     ],
     featured: true,
     highlights: [
-      "Developed a desktop-based AI personal assistant with an interactive GUI, supporting natural-language conversations, voice interaction, and AI-powered task management.",
-      "Implemented a local-first architecture with SQLite-based memory management, allowing the assistant to store, retrieve, and manage user information, tasks, and notes.",
-      "Integrated multiple AI providers with intelligent provider routing, enabling flexible model selection and AI response generation (Ollama, LM Studio, Groq, Gemini).",
-      "Built a secure command execution framework with action validation, permission controls, and user confirmation for sensitive operations.",
-      "Implemented voice interaction, scheduling, and automation components to support hands-free assistance and desktop productivity.",
-    ],
-  },
-  {
-    id: "icu-monitoring",
-    title: "AI-Driven Smart ICU Monitoring with Early Sepsis Risk Analysis",
-    category: "HEALTHCARE IOT & PREDICTIVE ML",
-    repoUrl: "https://github.com/diwakarreddy706-maker/Smart-ICU-Monitoring",
-    videoUrl: "/videos/icu-demo.mp4",
-    posterUrl: "/videos/icu-demo-poster.jpg",
-    statusBadge: "Prototype, not clinically validated",
-    description:
-      "A development prototype of a real-time ICU monitoring system. An ESP32 sensor unit (MAX30102, MLX90614, MPU6050) streams vital signs to a Flask and Socket.IO backend, which runs a Random Forest sepsis-risk classifier and updates a live web dashboard. Includes Firebase Firestore logging, a buzzer alert path, and local-LLM (Ollama) summaries and shift-handover reports. Published in IJIRCCE.",
-    technologies: [
-      "ESP32",
-      "Flask",
-      "Socket.IO",
-      "Random Forest",
-      "Firebase",
-      "Ollama",
-    ],
-    featured: true,
-    highlights: [
-      "Development prototype of a real-time ICU monitoring system streaming vital signs from an ESP32 sensor unit (MAX30102, MLX90614, MPU6050).",
-      "Flask and Socket.IO backend running a Random Forest sepsis-risk classifier with real-time web dashboard telemetry updates.",
-      "Dual alert and persistence pathways with Firebase Firestore cloud logging and a buzzer alert path.",
-      "Local-LLM (Ollama) integration for automated shift-handover summaries and vital sign reporting.",
-      "Published in the International Journal of Innovative Research in Computer and Communication Engineering (IJIRCCE).",
+      "Double-entry, append-only ledger: money is stored as exact decimals (never floating point); posted records are never edited or deleted, only reversed or corrected; database triggers enforce the rules.",
+      "Automated integrity checks: a read-only command verifies 18 ledger invariants (balanced debits/credits, account balances, loans, refunds, budgets, goals, receivables, imports).",
+      "Features: accounts, transactions, categories, budgets, savings goals, loans, receivables, reports.",
+      "Offline-first mobile app: works without internet and syncs safely with idempotent requests and conflict handling.",
+      "Bank statement import (in progress): upload a statement, review rows in a queue, nothing posts without approval, duplicate detection, reconciliation against the statement balance.",
+      "Quality: about 1,000 automated backend tests and about 270 mobile tests; strict security rules (no secrets in code, tokens stored only in secure storage).",
+      "Planned next: AI assistant (Gemini) and production deployment.",
     ],
   },
   {
     id: "ets-expense",
     title: "Sri Basaveshwara Harvesting & Co.",
     category: "INDEPENDENT BUSINESS SOFTWARE",
-    subtitle: "Expense Tracking System (ETS)",
-    repoUrl: "https://github.com/diwakarreddy706-maker/ETS-Expense-Tracker",
+    subtitle: "ETS – Expense Tracking System",
+    repoUrl: "https://github.com/diwakarreddy706-maker/expense-tracking-system",
+    demoUrl: "https://expense-tracking-system-3776.onrender.com",
     description:
-      "Business-focused financial and expense management web application engineered for Sri Basaveshwara Harvesting & Co. to manage income, business expenses, and financial transactions.",
+      "Built a web application for my own business to track income, expenses and financial transactions. Implemented backend logic and database management for structured financial data. Deployed it online on Render; it has been tested and is not yet in day-to-day use.",
     technologies: ["Python", "Django", "MySQL", "HTML", "CSS", "JavaScript"],
     featured: true,
     highlights: [
-      "Conceptualized and developed an Expense Tracking System (ETS) from an original business idea for Sri Basaveshwara Harvesting & Co.",
-      "Built a web application using Python, Django, and MySQL to organize business financial records.",
-      "Designed structured modules for recording income, tracking categorized expenditures, and managing transaction logs.",
-      "Implemented relational database models with MySQL and Django backend functionality for financial data management.",
+      "Built a web application for my own business to track income, expenses and financial transactions.",
+      "Implemented backend logic and database management for structured financial data.",
+      "Deployed it online on Render; it has been tested and is not yet in day-to-day use.",
+    ],
+  },
+  {
+    id: "icu-monitoring",
+    title: "AI-Driven Smart ICU Monitoring with Early Sepsis Risk Analysis",
+    category: "FINAL-YEAR TEAM PROJECT · HEALTHCARE IOT",
+    subtitle: "Final-year team project | Role: resource person and technical support",
+    repoUrl: "https://github.com/diwakarreddy706-maker/Smart-ICU-Monitoring",
+    videoUrl: "/videos/icu-demo.mp4",
+    posterUrl: "/videos/icu-demo-poster.jpg",
+    statusBadge: "Prototype, not clinically validated",
+    description:
+      "Final-year team project on real-time patient health monitoring and early sepsis risk analysis. Role: resource person and technical support — collected the resources needed for the project and carried out some of its testing. Co-authored paper published in IJIRCCE.",
+    technologies: [
+      "IoT Sensors",
+      "Python",
+      "Real-Time Monitoring",
+      "Sepsis Risk Analysis",
+      "Testing & Support",
+    ],
+    featured: true,
+    highlights: [
+      "Final-year team project | Role: resource person and technical support.",
+      "Team project on real-time patient health monitoring and early sepsis risk analysis.",
+      "Collected the resources needed for the project and carried out some of its testing.",
+      "Co-authored paper published in the International Journal of Innovative Research in Computer and Communication Engineering (IJIRCCE).",
     ],
   },
 ];
@@ -180,25 +191,25 @@ export const stats = [
 
 export const experiences = [
   {
-    company: "Sri Basaveshwara Harvesting & Co.",
-    role: "Full-Stack Software Developer · Agribusiness ERP",
-    date: "2024",
+    company: "MyFinance — Secure Personal Finance App (INR)",
+    role: "In Active Development · 12 Phases Across 4 Releases",
+    date: "In Development",
     summary:
-      "Engineered an end-to-end Expense Tracking System (ETS) using Python, Django, and MySQL. Designed relational database schemas for categorized agricultural revenue, harvest fuel consumption, and operational machinery logs.",
+      "A secure cross-platform personal finance app with a double-entry ledger, built phase by phase with automated integrity checks (18 ledger invariants, ~1,000 backend pytest tests, ~270 mobile tests). Backend: Django 5.2 LTS, DRF, PostgreSQL 18, JWT auth. Mobile: React Native, Expo SDK 58, TypeScript (strict), expo-sqlite, TanStack Query.",
   },
   {
-    company: "ADENVER AI",
-    role: "Lead Systems & AI Developer · Desktop Systems",
-    date: "2024 - Present",
+    company: "Sri Basaveshwara Harvesting & Co.",
+    role: "ETS – Expense Tracking System · Web Application",
+    date: "2024",
     summary:
-      "Architected an offline-first desktop personal assistant using PySide6 (Qt) and SQLite. Implemented local LLM orchestration via Ollama 3.2 with cloud fallback routing to Groq and Gemini APIs, featuring action validation and voice interaction.",
+      "Built a web application for my own business to track income, expenses and financial transactions. Implemented backend logic and database management for structured financial data. Deployed it online on Render; it has been tested and is not yet in day-to-day use.",
   },
   {
     company: "AI-Driven Smart ICU Monitoring",
-    role: "Embedded Systems & ML Developer · Published Research",
+    role: "Resource Person & Technical Support · Final-Year Team Project",
     date: "2024 - 2026",
     summary:
-      "Co-authored and developed an IoT-driven critical care telemetry platform. Integrated ESP32 microcontrollers with pulse oximetry and temperature sensors to stream vitals to a Flask/Socket.IO backend running a Random Forest sepsis risk classifier. Published in IJIRCCE.",
+      "Team project on real-time patient health monitoring and early sepsis risk analysis. Collected the resources needed for the project and carried out some of its testing. Co-authored paper published in IJIRCCE.",
   },
 ];
 
@@ -220,7 +231,7 @@ export const education: EducationItem[] = [
     qualification: "B.E. in Computer Science and Design",
     institution: "Rajarajeswari College of Engineering (RRCE)",
     location: "Bengaluru",
-    years: "2023 - Present",
+    years: "Sept 2023 - 2027 (expected)",
     status: "Pursuing",
     result: "CGPA: 7.00",
   },
@@ -303,51 +314,51 @@ export const awards: Award[] = [
 export interface SkillItem {
   name: string;
   category: string;
-  tier: "Used in projects" | "Comfortable" | "Learning";
+  tier: "Frontend" | "Basics" | "Database" | "Learning";
   usedIn: string;
   description: string;
 }
 
 export const skills: SkillItem[] = [
   {
-    name: "HTML, CSS & JAVASCRIPT",
-    category: "FRONTEND & RESPONSIVE UI",
-    tier: "Used in projects",
-    usedIn: "ETS, Smart ICU Dashboard",
+    name: "HTML, CSS, JAVASCRIPT & REACT.JS",
+    category: "FRONTEND",
+    tier: "Frontend",
+    usedIn: "ETS Web UI, Portfolio",
     description:
-      "Responsive interfaces, React.js components, modern JavaScript, and Tailwind CSS utility styling.",
+      "Responsive user interfaces and modern frontend web development with HTML, CSS, JavaScript, and React.js.",
   },
   {
-    name: "PYTHON & DJANGO",
-    category: "BACKEND & APPLICATION LOGIC",
-    tier: "Used in projects",
-    usedIn: "ADENVER AI, ETS",
+    name: "JAVA, PYTHON & DJANGO",
+    category: "BASICS",
+    tier: "Basics",
+    usedIn: "My Finance, ETS, Coursework",
     description:
-      "Python programming, Django web framework, PySide6 desktop GUI, and SQLite database management.",
+      "Basic knowledge of Java, Python, and Django, applied to backend logic, Django REST Framework APIs, and project workflows.",
   },
   {
-    name: "BASIC JAVA & SQL",
-    category: "CORE LANGUAGES & DATA",
-    tier: "Comfortable",
-    usedIn: "Academic Coursework, ETS (MySQL)",
+    name: "SQL (POSTGRESQL & MYSQL)",
+    category: "DATABASE",
+    tier: "Database",
+    usedIn: "My Finance (PostgreSQL), ETS (MySQL)",
     description:
-      "Object-oriented programming basics in Java, relational database modeling, and structured SQL queries.",
+      "Structured financial data modeling, relational schema design, and SQL database management.",
   },
   {
-    name: "APPLIED AI & CLOUD INTEGRATION",
-    category: "APPLIED AI & FIREBASE",
-    tier: "Used in projects",
-    usedIn: "ADENVER AI, Smart ICU",
+    name: "REACT NATIVE, EXPO & TYPESCRIPT",
+    category: "MOBILE DEVELOPMENT",
+    tier: "Learning",
+    usedIn: "My Finance Mobile App",
     description:
-      "Multi-provider AI routing (Ollama, LM Studio, Groq, Gemini), Firebase cloud integration, and IoT fundamentals.",
+      "Currently developing the My Finance mobile application with React Native, Expo, and TypeScript, tested directly on a phone.",
   },
 ];
 
 export const softSkills = [
+  "Client communication",
   "Presentation",
-  "Active Listening",
-  "Practical Problem-Solving",
-  "Responsive UI Design",
+  "Active listening",
+  "Practical problem-solving",
 ];
 
 export const socialLinks = [

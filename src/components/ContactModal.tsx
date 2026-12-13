@@ -128,7 +128,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               LET&apos;S WORK TOGETHER
             </h3>
             <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-              Available for software engineering internships, technical collaborations, and full-stack software development projects.
+              Seeking a software developer role, technical collaborations, and full-stack software development opportunities.
             </p>
 
             <div className="flex flex-col gap-3">

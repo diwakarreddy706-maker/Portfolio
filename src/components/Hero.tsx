@@ -124,13 +124,13 @@ export const Hero: React.FC = () => {
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#111111]/90 border border-zinc-800 backdrop-blur-md shadow-lg">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
           <span className="font-mono text-xs text-white font-semibold tracking-wide">
-            Full-stack &amp; AI developer
+            Software &amp; Web developer
           </span>
           <span className="text-zinc-600">·</span>
           <span className="font-mono text-xs text-zinc-300">Bengaluru</span>
           <span className="text-zinc-600">·</span>
           <span className="font-mono text-xs text-emerald-400 font-semibold tracking-wide">
-            Open to internships
+            Seeking software developer role
           </span>
         </div>
       </div>
@@ -191,7 +191,7 @@ export const Hero: React.FC = () => {
             <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 max-w-[calc(100%-2rem)] sm:max-w-none px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/85 backdrop-blur-md border border-[#262626] flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-neutral-200 shadow-xl z-10">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_#10b981]" />
               <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider font-semibold truncate sm:whitespace-normal">
-                Full-stack &amp; AI developer · Bengaluru · Open to internships
+                Software &amp; Web developer · Bengaluru · Seeking developer role
               </span>
             </div>
           </div>

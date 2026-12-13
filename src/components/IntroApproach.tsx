@@ -244,14 +244,14 @@ export const IntroApproach: React.FC = () => {
                 </div>
                 <div className="font-mono text-[10px] text-zinc-400 leading-tight">
                   <div className="text-white font-bold tracking-wider">
-                    {idx === 0 && "NEURAL ROUTING"}
+                    {idx === 0 && "SCHEMA & DESIGN"}
                     {idx === 1 && "CORE ARCHITECTURE"}
-                    {idx === 2 && "LIVE TELEMETRY"}
+                    {idx === 2 && "TEST & DEPLOY"}
                   </div>
                   <div className="text-zinc-400">
-                    {idx === 0 && (thumbIndex === 0 ? "Ollama Local" : thumbIndex === 1 ? "Groq API" : "Gemini API")}
-                    {idx === 1 && (thumbIndex === 0 ? "PySide6 Desktop" : thumbIndex === 1 ? "Django & MySQL" : "Flask & SQLite")}
-                    {idx === 2 && (thumbIndex === 0 ? "ESP32 Sensors" : thumbIndex === 1 ? "Socket.IO Live" : "Local Summaries")}
+                    {idx === 0 && (thumbIndex === 0 ? "PostgreSQL 18" : thumbIndex === 1 ? "MySQL Tables" : "Double-Entry Schema")}
+                    {idx === 1 && (thumbIndex === 0 ? "Django 5.2 & DRF" : thumbIndex === 1 ? "Expo SDK 58" : "HTML, CSS & JS")}
+                    {idx === 2 && (thumbIndex === 0 ? "18 Ledger Invariants" : thumbIndex === 1 ? "~1,000 Backend Tests" : "~270 Mobile Tests")}
                   </div>
                 </div>
               </div>

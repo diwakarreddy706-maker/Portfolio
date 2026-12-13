@@ -22,7 +22,7 @@ export function getChatKnowledgeBase(): string {
 Full Name: ${personalInfo.fullName}
 Professional Role: ${personalInfo.role} (${personalInfo.roleSub})
 Location: ${personalInfo.location}
-Current Status / Availability: ${personalInfo.availability} (Open to software engineering internships and development opportunities)
+Current Status / Availability: ${personalInfo.availability} (Seeking a software developer role to apply these skills and keep learning)
 Email: ${personalInfo.email}
 Degree: ${personalInfo.degreeFull}
 Institution: ${personalInfo.institution}
@@ -58,11 +58,12 @@ ${personalInfo.instagram ? `Instagram Profile: ${personalInfo.instagram}` : ""}`
   Category: ${p.category}
   ${p.subtitle ? `Subtitle / Company: ${p.subtitle}` : ""}
   ${p.statusBadge ? `Status Badge: ${p.statusBadge}` : ""}
+  ${p.processNote ? `Process Note: ${p.processNote}` : ""}
   Description: ${p.description}
   Technologies / Stack: ${p.technologies.join(", ")}
   ${p.highlights && p.highlights.length > 0 ? `Highlights:\n    - ${p.highlights.join("\n    - ")}` : ""}
-  ${p.repoUrl ? `Repository URL: ${p.repoUrl}` : "Repository: Available on GitHub profile / upon request"}
-  ${p.demoUrl ? `Live Demo URL: ${p.demoUrl}` : "Live Demo: Integrated interactive simulation on portfolio"}
+  ${p.repoUrl ? `Repository URL: ${p.repoUrl}` : p.linkNote ? `Links: ${p.linkNote}` : "Repository: Available on GitHub profile / upon request"}
+  ${p.demoUrl ? `Demo URL: ${p.demoUrl}` : ""}
   ${p.videoUrl ? `Video URL: ${p.videoUrl}` : ""}`
     )
     .join("\n\n");

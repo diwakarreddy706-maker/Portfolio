@@ -102,7 +102,7 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
             <p className="text-white font-semibold">DIWAKAR REDDY</p>
             <p>Degree: B.E. Computer Science &amp; Design (RRCE Bengaluru)</p>
             <p>CGPA: 7.00 // Location: Bengaluru, Karnataka, India</p>
-            <p>Focus: Full-Stack Web Systems, Java Architecture, AI Integration</p>
+            <p>Focus: Responsive Interfaces, Django/DRF, React Native &amp; SQL</p>
           </div>
         );
         break;

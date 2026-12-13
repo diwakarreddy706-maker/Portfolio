@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
-  Bot,
+  Wallet,
   Activity,
   TrendingUp,
   AlertTriangle,
@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { soundManager } from "./AudioClick";
 import { RoomShell, RoomTourStep } from "./rooms/RoomShell";
-import { AdenverRoom, ADENVER_TOUR_STEPS } from "./rooms/AdenverRoom";
+import { MyFinanceRoom, MY_FINANCE_TOUR_STEPS } from "./rooms/MyFinanceRoom";
 import { IcuRoom, ICU_TOUR_STEPS } from "./rooms/IcuRoom";
 import { EtsRoom, ETS_TOUR_STEPS } from "./rooms/EtsRoom";
 import { ThreeRoomCanvas } from "./rooms/ThreeRoomCanvas";
@@ -36,16 +36,16 @@ interface RoomMeta {
 }
 
 const ROOM_CATALOG: Record<string, RoomMeta> = {
-  "adenver-ai": {
-    id: "adenver-ai",
-    name: "ADENVER AI",
-    title: "THE CORE CHAMBER // NEURAL VAULT",
-    category: "CYBERPUNK COMMAND VAULT",
+  "my-finance": {
+    id: "my-finance",
+    name: "MYFINANCE",
+    title: "SECURE PERSONAL FINANCE APP (INR) // DOUBLE-ENTRY LEDGER",
+    category: "IN ACTIVE DEVELOPMENT · 12 PHASES / 4 RELEASES",
     themeColor: "#00f0ff",
     accentBg: "rgba(0, 240, 255, 0.15)",
-    icon: Bot,
-    tourSteps: ADENVER_TOUR_STEPS,
-    watermarks: ["Local-First AI", "Offline Daemon Active"],
+    icon: Wallet,
+    tourSteps: MY_FINANCE_TOUR_STEPS,
+    watermarks: ["In active development (not published)", "Case study on request"],
   },
   "icu-monitoring": {
     id: "icu-monitoring",
@@ -71,15 +71,15 @@ const ROOM_CATALOG: Record<string, RoomMeta> = {
   },
 };
 
-type ProjectRoomId = "adenver-ai" | "icu-monitoring" | "ets-expense";
+type ProjectRoomId = "my-finance" | "icu-monitoring" | "ets-expense";
 
 export const Project3DRoomModal: React.FC<Project3DRoomModalProps> = ({
   isOpen,
   onClose,
-  initialProjectId = "adenver-ai",
+  initialProjectId = "my-finance",
 }) => {
   const [activeRoomId, setActiveRoomId] = useState<ProjectRoomId>(
-    (initialProjectId in ROOM_CATALOG ? initialProjectId : "adenver-ai") as ProjectRoomId
+    (initialProjectId in ROOM_CATALOG ? initialProjectId : "my-finance") as ProjectRoomId
   );
   const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
   const [isPlayingTour, setIsPlayingTour] = useState<boolean>(true);
@@ -103,6 +103,9 @@ export const Project3DRoomModal: React.FC<Project3DRoomModalProps> = ({
     }
   }, []);
 
+  // Room 1 Signature Interaction state: Finance Module View
+  const [financeModule, setFinanceModule] = useState<"ledger" | "features" | "import" | "quality">("ledger");
+
   // Room 2 Signature Interaction state: Critical Event Simulation (6s duration)
   const [isCriticalSimulated, setIsCriticalSimulated] = useState(false);
 
@@ -115,7 +118,7 @@ export const Project3DRoomModal: React.FC<Project3DRoomModalProps> = ({
       const validId: ProjectRoomId =
         initialProjectId && initialProjectId in ROOM_CATALOG
           ? (initialProjectId as ProjectRoomId)
-          : "adenver-ai";
+          : "my-finance";
       setActiveRoomId(validId);
       setCurrentStepIndex(0);
       setIsPlayingTour(true);
@@ -179,7 +182,7 @@ export const Project3DRoomModal: React.FC<Project3DRoomModalProps> = ({
 
   if (!isOpen) return null;
 
-  const currentRoom = ROOM_CATALOG[activeRoomId] || ROOM_CATALOG["adenver-ai"];
+  const currentRoom = ROOM_CATALOG[activeRoomId] || ROOM_CATALOG["my-finance"];
 
   // Trigger signature Critical Event in Room 2 (lasts 6 seconds)
   const handleTriggerCritical = () => {
@@ -292,6 +295,28 @@ export const Project3DRoomModal: React.FC<Project3DRoomModalProps> = ({
               // Signature Controls per room
               signatureControls={
                 <>
+                  {/* ROOM 1 SIGNATURE: Finance Module Filter */}
+                  {activeRoomId === "my-finance" && (
+                    <div className="flex items-center gap-1 bg-[#121212] border border-cyan-900/50 rounded-full p-0.5 font-mono text-[9px]">
+                      {(["ledger", "features", "import", "quality"] as const).map((mod) => (
+                        <button
+                          key={mod}
+                          onClick={() => {
+                            soundManager.playSnap();
+                            setFinanceModule(mod);
+                          }}
+                          className={`px-2 py-0.5 rounded-full uppercase transition-all cursor-pointer ${
+                            financeModule === mod
+                              ? "bg-cyan-400 text-black font-bold shadow-md"
+                              : "text-zinc-400 hover:text-white"
+                          }`}
+                        >
+                          {mod}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {/* ROOM 2 SIGNATURE: Simulate Critical Event Button */}
                   {activeRoomId === "icu-monitoring" && (
                     <button
@@ -333,14 +358,16 @@ export const Project3DRoomModal: React.FC<Project3DRoomModalProps> = ({
             >
               {({ currentStep, currentStepIndex, hoveredProp, setHoveredProp, onSelectPropStep }) => (
                 <>
-                  {/* ROOM 1: THE CORE CHAMBER (Octagonal Cyberpunk Vault) */}
-                  {activeRoomId === "adenver-ai" && (
-                    <AdenverRoom
+                  {/* ROOM 1: MY FINANCE WORKSPACE */}
+                  {activeRoomId === "my-finance" && (
+                    <MyFinanceRoom
                       currentStep={currentStep}
                       currentStepIndex={currentStepIndex}
                       hoveredProp={hoveredProp}
                       setHoveredProp={setHoveredProp}
                       onSelectPropStep={onSelectPropStep}
+                      activeModule={financeModule}
+                      onModuleChange={setFinanceModule}
                     />
                   )}
 

@@ -6,9 +6,9 @@ A high-performance, dark editorial portfolio showcasing engineering projects, re
 
 - **Next.js 14 App Router & Performance Optimization:** Dynamic lazy loading (`next/dynamic`) of Three.js 3D rooms to minimize initial JS bundle size (~80 kB route size, 208 kB First Load JS). Optimized with `next/font/google` and `next/image`.
 - **Three.js WebGL Interactive Rooms:** Dedicated 3D spatial environments for each featured project:
-  - **Adenver AI:** Holographic developer command center with procedural 3D orrery, orbital architecture matrix, and speech synthesis voice tour.
+  - **MyFinance — Secure Personal Finance App (INR):** In active development (not published). Workspace displaying the Django 5.2 LTS / PostgreSQL 18 double-entry ledger, 18 invariant checks, ~1,000 backend & ~270 mobile tests, bank statement import queue, and Expo SDK 58 offline-first mobile studio.
+  - **Sri Basaveshwara Harvesting & Co. (ETS):** Agribusiness operations hangar with financial ledger filters.
   - **Smart ICU Monitoring:** Clinical ICU bay with telemetry monitor, ventilator, and critical alert simulation.
-  - **ETS Expense Tracking:** Agribusiness operations hangar with financial ledger filters.
 - **Micro-Interactions & Audio:** Synthesized Web Audio API mechanical feedback (`AudioClick.ts`), tactile 3D card tilt (`CardTilt.tsx`), text scramble animations, and smooth magnetic buttons.
 - **Developer CLI Terminal Drawer (`Ctrl+K` or `~`):** Interactive terminal drawer supporting commands (`help`, `projects`, `skills`, `contact`, `resume`, `clear`).
 
@@ -32,9 +32,9 @@ Diwakar portfolio/
 │   │   └── page.tsx                     # Main page orchestration & sections (01 to 09)
 │   ├── components/
 │   │   ├── rooms/                       # Three.js 3D WebGL rooms & CSS3D fallbacks
-│   │   │   ├── AdenverRoom.tsx
 │   │   │   ├── EtsRoom.tsx
 │   │   │   ├── IcuRoom.tsx
+│   │   │   ├── MyFinanceRoom.tsx
 │   │   │   ├── RoomShell.tsx
 │   │   │   └── ThreeRoomCanvas.tsx
 │   │   ├── AboutScrollReveal.tsx        # Scroll-linked portrait reveal
