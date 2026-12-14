@@ -18,20 +18,31 @@ A high-performance, dark editorial portfolio showcasing engineering projects, re
 Diwakar portfolio/
 ├── public/
 │   ├── certificates/
-│   │   ├── icaan-2026-presentation.pdf  # ICAAN 2026 conference presentation
-│   │   ├── ijircce-publication.pdf      # Peer-reviewed research paper (IJIRCCE)
-│   │   └── NPTEL_IoT_Certificate.pdf    # NPTEL IIT Kharagpur certificate
-│   ├── Diwakar_Reddy_Resume.pdf         # Official resume
-│   ├── portrait.jpg                     # Hero portrait
-│   ├── about-portrait.jpg               # About section portrait
-│   └── sunset-lifestyle.jpg             # Landscape banner
+│   │   ├── 44_ai-driven-publication-paper.pdf  # Published IJIRCCE paper
+│   │   ├── icaan-2026-presentation.pdf         # ICAAN 2026 conference presentation
+│   │   ├── ijircce-publication.pdf             # IJIRCCE publication certificate
+│   │   └── NPTEL_IoT_Certificate.pdf           # NPTEL IIT Kharagpur certificate
+│   ├── videos/
+│   │   ├── icu-demo.mp4                        # Smart ICU demo video
+│   │   └── icu-demo-poster.jpg                 # Smart ICU video poster
+│   ├── Diwakar_Reddy_Resume.pdf                # Official resume
+│   ├── portrait.jpg                            # Hero portrait
+│   ├── about-portrait.jpg                      # Statement floating card portrait
+│   └── sunset-lifestyle.jpg                    # Landscape banner
 ├── src/
 │   ├── app/
-│   │   ├── globals.css                  # Global styles & custom scrollbars
-│   │   ├── layout.tsx                   # Root layout, Google fonts & metadata
-│   │   └── page.tsx                     # Main page orchestration & sections (01 to 09)
+│   │   ├── api/chat/route.ts                   # Grounded Ask My AI API route
+│   │   ├── globals.css                         # Global styles & custom scrollbars
+│   │   ├── layout.tsx                          # Root layout, Google fonts & metadata
+│   │   ├── page.tsx                            # Main page orchestration & sections (01 to 09)
+│   │   ├── robots.ts                           # Dynamic robots.txt
+│   │   └── sitemap.ts                          # Dynamic sitemap.xml
 │   ├── components/
-│   │   ├── rooms/                       # Three.js 3D WebGL rooms & CSS3D fallbacks
+│   │   ├── previews/                           # Interactive card previews
+│   │   │   ├── EtsPreview.tsx
+│   │   │   ├── IcuPreview.tsx
+│   │   │   └── MyFinancePreview.tsx
+│   │   ├── rooms/                              # Three.js 3D WebGL rooms & CSS3D fallbacks
 │   │   │   ├── EtsRoom.tsx
 │   │   │   ├── IcuRoom.tsx
 │   │   │   ├── MyFinanceRoom.tsx

@@ -139,17 +139,17 @@ export const VoiceParallaxSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Floating Card 2: Top-Right Java Core Telemetry Terminal */}
+          {/* Floating Card 2: Top-Right Stack Telemetry Card */}
           <div aria-hidden="true" className="floating-pill-card absolute right-[4%] sm:right-[9%] top-[14%] sm:top-[18%] w-48 sm:w-60 rounded-2xl border border-emerald-900/80 bg-black/95 p-3 shadow-2xl opacity-0 will-change-transform">
             <div className="flex items-center justify-between text-[9px] font-mono text-zinc-400 pb-1.5 border-b border-zinc-900 mb-1.5">
-              <span className="text-emerald-400 font-bold">DIWAKAR_CORE.JAVA</span>
-              <span className="text-emerald-400">● LIVE</span>
+              <span className="text-emerald-400 font-bold">PORTFOLIO_STACK.SYS</span>
+              <span className="text-emerald-400">● READY</span>
             </div>
             <div className="font-mono text-[9px] text-emerald-400/90 space-y-0.5 leading-tight">
-              <div>&gt; STATUS: COMPILED_OK</div>
+              <div>&gt; FRONTEND: HTML · CSS · JS · REACT</div>
               <div className="text-zinc-400">ADDR: 12.9716° N, 77.5946° E</div>
-              <div>MEM: 64MB // JAVA_CORE</div>
-              <div className="text-emerald-300">&gt; JAVA_CORE</div>
+              <div>CORE: JAVA · PYTHON · DJANGO</div>
+              <div className="text-emerald-300">&gt; DB: SQL · POSTGRES · MYSQL</div>
             </div>
           </div>
 
@@ -194,7 +194,7 @@ export const VoiceParallaxSection: React.FC = () => {
           className="relative z-20 max-w-4xl mx-auto text-center"
         >
           <span className="font-mono text-xs uppercase italic tracking-widest text-zinc-400 mb-6 block">
-            05 // STATEMENT · SINCE {personalInfo.sinceYear}
+            04 // STATEMENT · SINCE {personalInfo.sinceYear}
           </span>
 
           <blockquote className="font-display font-black text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] tracking-tight uppercase leading-[1.08] text-white my-6">

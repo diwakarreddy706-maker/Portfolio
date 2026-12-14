@@ -271,7 +271,7 @@ export const IcuPreview: React.FC = () => {
 
       {/* Sub-footer */}
       <div className="pt-2 border-t border-zinc-800 flex items-center justify-between text-[9px] text-zinc-400">
-        <span>ESP32 · FLASK · RANDOM FOREST</span>
+        <span>TEAM ARCHITECTURE: ESP32 · FLASK · RF</span>
         <span className="text-teal-400 font-semibold">PUBLISHED IN IJIRCCE</span>
       </div>
 
